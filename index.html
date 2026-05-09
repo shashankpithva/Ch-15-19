@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DBT-BET 2026 Master Book — Chapters 15–19</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface2: #f4f2ee;
+    --surface3: #ede9e2;
+    --border: #d8d4cc;
+    --border2: #c8c2b8;
+    --text: #1a1814;
+    --text2: #4a453d;
+    --text3: #7a736a;
+    --accent: #2d5016;
+    --accent2: #3d6b1e;
+    --accent-light: #e8f0df;
+    --accent-mid: #a8c878;
+    --blue: #1a3a5c;
+    --blue-light: #deeaf8;
+    --blue-mid: #5b8ec4;
+    --amber: #7a4500;
+    --amber-light: #fdf0dc;
+    --amber-mid: #e8a840;
+    --red: #6b1414;
+    --red-light: #fde8e8;
+    --red-mid: #d46060;
+    --purple: #3d1a6b;
+    --purple-light: #efe8fd;
+    --purple-mid: #9060d4;
+    --teal: #0a4040;
+    --teal-light: #dff4f4;
+    --teal-mid: #40a0a0;
+    --chapter-colors: #2d5016, #1a3a5c, #7a4500, #3d1a6b, #0a4040;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,249,247,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    padding: 0;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    padding: 14px 24px 14px 20px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px; font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    border-right: 1px solid var(--border);
+    letter-spacing: 0.01em;
+  }
+  .nav-tabs { display: flex; }
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    color: var(--text3);
+    cursor: pointer; border: none; background: none;
+    white-space: nowrap; text-transform: uppercase;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--text2); }
+  .nav-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .nav-tab[data-ch="15"].active { border-bottom-color: #2d5016; }
+  .nav-tab[data-ch="16"].active { border-bottom-color: #1a3a5c; }
+  .nav-tab[data-ch="17"].active { border-bottom-color: #7a4500; }
+  .nav-tab[data-ch="18"].active { border-bottom-color: #3d1a6b; }
+  .nav-tab[data-ch="19"].active { border-bottom-color: #0a4040; }
+
+  /* LAYOUT */
+  .shell { display: flex; max-width: 1200px; margin: 0 auto; padding-top: 54px; min-height: 100vh; }
+
+  /* SIDEBAR */
+  aside {
+    width: 260px; flex-shrink: 0;
+    position: sticky; top: 54px; height: calc(100vh - 54px);
+    overflow-y: auto; overflow-x: hidden;
+    padding: 24px 0 40px;
+    border-right: 1px solid var(--border);
+    scrollbar-width: thin;
+  }
+  .toc-section { margin-bottom: 8px; }
+  .toc-ch {
+    padding: 8px 16px 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toc-ch::before {
+    content: '';
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .toc-ch[data-ch="15"]::before { background: #2d5016; }
+  .toc-ch[data-ch="16"]::before { background: #1a3a5c; }
+  .toc-ch[data-ch="17"]::before { background: #7a4500; }
+  .toc-ch[data-ch="18"]::before { background: #3d1a6b; }
+  .toc-ch[data-ch="19"]::before { background: #0a4040; }
+  .toc-link {
+    display: block; padding: 5px 16px 5px 32px;
+    font-size: 13px; color: var(--text2);
+    cursor: pointer; text-decoration: none;
+    border-left: 2px solid transparent; margin-left: 0;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .toc-link:hover { color: var(--text); background: var(--surface2); }
+  .toc-link.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); font-weight: 600; }
+
+  /* MAIN */
+  main { flex: 1; min-width: 0; padding: 0 40px 80px 40px; }
+
+  /* CHAPTER PANELS */
+  .chapter { display: none; }
+  .chapter.active { display: block; }
+
+  /* CHAPTER HEADER */
+  .ch-header {
+    padding: 48px 0 36px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .ch-badge {
+    display: inline-block;
+    padding: 4px 12px; border-radius: 3px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 14px; color: #fff;
+  }
+  .ch-15 .ch-badge { background: #2d5016; }
+  .ch-16 .ch-badge { background: #1a3a5c; }
+  .ch-17 .ch-badge { background: #7a4500; }
+  .ch-18 .ch-badge { background: #3d1a6b; }
+  .ch-19 .ch-badge { background: #0a4040; }
+  .ch-header h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 38px; font-weight: 600; line-height: 1.2;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .ch-subtitle {
+    font-size: 16px; color: var(--text2); max-width: 680px;
+    line-height: 1.6;
+  }
+  .ch-meta { margin-top: 20px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .ch-meta-item { font-size: 13px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
+  .ch-meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border2); }
+
+  /* SECTION HEADINGS */
+  h2.section {
+    font-family: 'Crimson Pro', serif;
+    font-size: 26px; font-weight: 600;
+    color: var(--text); margin: 44px 0 16px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  h3.subsection {
+    font-size: 17px; font-weight: 700; color: var(--text);
+    margin: 28px 0 10px; letter-spacing: -0.01em;
+  }
+  h4.topic {
+    font-size: 15px; font-weight: 700; color: var(--text2);
+    margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; font-size: 12px;
+  }
+
+  /* BODY TEXT */
+  p { margin-bottom: 12px; color: var(--text2); }
+  p strong { color: var(--text); font-weight: 700; }
+
+  /* LEARNING OBJECTIVES BOX */
+  .objectives {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px; margin-bottom: 28px;
+  }
+  .objectives h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
+  .objectives ul { margin: 0; padding-left: 18px; }
+  .objectives li { font-size: 14px; color: var(--accent); margin-bottom: 4px; line-height: 1.5; }
+
+  /* KEY BOX */
+  .key-box {
+    background: var(--blue-light);
+    border: 1px solid #b8d0e8;
+    border-radius: 8px; padding: 16px 20px; margin: 20px 0;
+  }
+  .key-box h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 10px; }
+  .key-box p, .key-box li { color: var(--blue); font-size: 14px; }
+  .key-box ul { padding-left: 18px; margin: 0; }
+  .key-box li { margin-bottom: 4px; }
+
+  /* HIGH YIELD */
+  .high-yield {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber-mid);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px; margin: 20px 0;
+  }
+  .high-yield h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 10px; }
+  .high-yield p, .high-yield li { color: var(--amber); font-size: 14px; }
+  .high-yield ul { padding-left: 18px; margin: 0; }
+  .high-yield li { margin-bottom: 4px; }
+
+  /* CAUTION BOX */
+  .caution {
+    background: var(--red-light);
+    border-left: 4px solid var(--red-mid);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px; margin: 20px 0;
+  }
+  .caution h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--red); margin-bottom: 10px; }
+  .caution p, .caution li { color: var(--red); font-size: 14px; }
+
+  /* MEMORY AID */
+  .mnemonic {
+    background: var(--purple-light);
+    border: 1px solid #c4a8e8;
+    border-radius: 8px; padding: 16px 20px; margin: 20px 0;
+  }
+  .mnemonic h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 10px; }
+  .mnemonic p { color: var(--purple); font-size: 14px; margin: 0; }
+  .mnemonic .mnemonic-text { font-family: 'Crimson Pro', serif; font-size: 18px; font-weight: 600; color: var(--purple); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 20px 0; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--surface3); }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 700; color: var(--text); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid var(--border); }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--surface2); }
+  td { padding: 9px 14px; color: var(--text2); vertical-align: top; line-height: 1.5; }
+  td strong { color: var(--text); }
+
+  /* CODE / FORMULA */
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 16px; margin: 14px 0;
+    font-size: 13px; line-height: 1.6; color: var(--text);
+    overflow-x: auto;
+  }
+
+  /* PATHWAY BLOCK */
+  .pathway {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px 24px; margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    line-height: 2.2; color: var(--text2);
+    overflow-x: auto;
+  }
+  .pathway strong { color: var(--text); }
+  .pathway .arrow { color: var(--text3); }
+
+  /* DIAGRAM CONTAINER */
+  .diagram-wrap {
+    margin: 24px 0; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 24px; text-align: center;
+    overflow-x: auto;
+  }
+  .diagram-wrap figcaption {
+    font-size: 12px; color: var(--text3); margin-top: 12px;
+    font-style: italic; text-align: center;
+  }
+
+  /* MCQ SECTION */
+  .mcq-section {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px; margin: 32px 0;
+  }
+  .mcq-section h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .mcq { margin-bottom: 22px; }
+  .mcq-q { font-weight: 600; color: var(--text); margin-bottom: 8px; font-size: 14px; }
+  .mcq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mcq-opt {
+    padding: 8px 12px; border-radius: 6px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; color: var(--text2); transition: all 0.15s;
+  }
+  .mcq-opt:hover { border-color: var(--border2); background: var(--surface3); }
+  .mcq-opt.correct { background: var(--accent-light); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .mcq-opt.wrong { background: var(--red-light); border-color: var(--red-mid); color: var(--red); }
+  .mcq-explanation { font-size: 13px; color: var(--text3); margin-top: 8px; padding: 8px 12px; background: var(--surface3); border-radius: 6px; display: none; }
+  .mcq-explanation.show { display: block; }
+
+  /* SUMMARY TABLE */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px; padding: 24px; margin: 28px 0;
+  }
+  .summary-card h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 16px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .summary-item { padding: 12px 14px; background: var(--surface2); border-radius: 6px; }
+  .summary-item .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 4px; }
+  .summary-item .value { font-size: 14px; font-weight: 600; color: var(--text); }
+  .summary-item .detail { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* FLOWCHART SVG */
+  svg.flow { width: 100%; max-width: 680px; height: auto; }
+
+  /* RAPID REVISION */
+  .rapid-rev {
+    background: linear-gradient(135deg, #1a1814 0%, #2d2820 100%);
+    border-radius: 10px; padding: 28px; margin: 32px 0;
+    color: #e8e4dc;
+  }
+  .rapid-rev h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #a8c878; margin-bottom: 16px; }
+  .rapid-rev ul { padding-left: 0; list-style: none; }
+  .rapid-rev li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px; color: #d4cfc4; display: flex; gap: 10px; }
+  .rapid-rev li::before { content: '→'; color: #a8c878; flex-shrink: 0; }
+  .rapid-rev li:last-child { border-bottom: none; }
+
+  /* COMPARISON BOXES */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .compare-box { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .compare-box h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .compare-box ul { padding-left: 16px; margin: 0; }
+  .compare-box li { font-size: 13px; color: var(--text2); margin-bottom: 5px; line-height: 1.5; }
+
+  /* INLINE TAGS */
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .tag-green { background: var(--accent-light); color: var(--accent); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+
+  /* UL / OL base */
+  ul.content-list, ol.content-list {
+    padding-left: 20px; margin-bottom: 14px;
+  }
+  ul.content-list li, ol.content-list li {
+    margin-bottom: 6px; color: var(--text2); font-size: 14.5px; line-height: 1.6;
+  }
+  ul.content-list li strong, ol.content-list li strong { color: var(--text); }
+
+  /* CHAPTER SUMMARY */
+  .chapter-summary {
+    background: var(--surface2); border-top: 3px solid var(--border);
+    padding: 32px 0; margin-top: 48px;
+  }
+
+  /* GLOSSARY TERM */
+  .glossary-term { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .glossary-term dt { font-weight: 700; color: var(--text); font-size: 14px; }
+  .glossary-term dd { color: var(--text2); font-size: 13.5px; margin-left: 0; margin-top: 2px; }
+
+  /* PRINT */
+  @media print {
+    nav, aside { display: none; }
+    .chapter { display: block !important; page-break-before: always; }
+    main { padding: 0; }
+    .shell { padding-top: 0; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    aside { display: none; }
+    main { padding: 0 20px 60px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .mcq-opts { grid-template-columns: 1fr; }
+  }
+
+  /* SCROLL MARGIN */
+  [id] { scroll-margin-top: 70px; }
+
+  /* DEFINITION LIST */
+  dl { margin: 14px 0; }
+  dt { font-weight: 700; color: var(--text); font-size: 14.5px; }
+  dd { color: var(--text2); font-size: 14px; margin-left: 16px; margin-bottom: 10px; }
+
+  /* IMPORTANT TERM INLINE */
+  .term { font-weight: 700; color: var(--text); background: rgba(168,200,120,0.15); padding: 0 3px; border-radius: 2px; }
+  .enzyme { color: #1a3a5c; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">DBT-BET 2026 · Chapters 15–19</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-ch="15" onclick="showChapter(15)">CH 15 · DNA Replication</button>
+      <button class="nav-tab" data-ch="16" onclick="showChapter(16)">CH 16 · Transcription</button>
+      <button class="nav-tab" data-ch="17" onclick="showChapter(17)">CH 17 · Translation</button>
+      <button class="nav-tab" data-ch="18" onclick="showChapter(18)">CH 18 · Gene Regulation</button>
+      <button class="nav-tab" data-ch="19" onclick="showChapter(19)">CH 19 · Signaling</button>
+    </div>
+  </div>
+</nav>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="toc-section">
+      <div class="toc-ch" data-ch="15">Chapter 15</div>
+      <a class="toc-link" onclick="scrollTo('ch15-overview')">Overview</a>
+      <a class="toc-link" onclick="scrollTo('ch15-units')">Units of Replication</a>
+      <a class="toc-link" onclick="scrollTo('ch15-enzymes')">Enzymes</a>
+      <a class="toc-link" onclick="scrollTo('ch15-mechanism')">Mechanism</a>
+      <a class="toc-link" onclick="scrollTo('ch15-fidelity')">Fidelity & Proofreading</a>
+      <a class="toc-link" onclick="scrollTo('ch15-extrachrom')">Extrachromosomal</a>
+      <a class="toc-link" onclick="scrollTo('ch15-repair')">DNA Repair</a>
+      <a class="toc-link" onclick="scrollTo('ch15-recomb')">Recombination</a>
+      <a class="toc-link" onclick="scrollTo('ch15-mcq')">Practice MCQs</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-ch" data-ch="16">Chapter 16</div>
+      <a class="toc-link" onclick="scrollTo('ch16-overview')">Overview</a>
+      <a class="toc-link" onclick="scrollTo('ch16-rnap')">RNA Polymerases</a>
+      <a class="toc-link" onclick="scrollTo('ch16-prokaryotic')">Prokaryotic Tx</a>
+      <a class="toc-link" onclick="scrollTo('ch16-eukaryotic')">Eukaryotic Tx</a>
+      <a class="toc-link" onclick="scrollTo('ch16-processing')">RNA Processing</a>
+      <a class="toc-link" onclick="scrollTo('ch16-types')">RNA Types</a>
+      <a class="toc-link" onclick="scrollTo('ch16-mcq')">Practice MCQs</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-ch" data-ch="17">Chapter 17</div>
+      <a class="toc-link" onclick="scrollTo('ch17-overview')">Overview</a>
+      <a class="toc-link" onclick="scrollTo('ch17-components')">Components</a>
+      <a class="toc-link" onclick="scrollTo('ch17-code')">Genetic Code</a>
+      <a class="toc-link" onclick="scrollTo('ch17-mechanism')">Mechanism</a>
+      <a class="toc-link" onclick="scrollTo('ch17-regulation')">Regulation</a>
+      <a class="toc-link" onclick="scrollTo('ch17-ptm')">Post-translational</a>
+      <a class="toc-link" onclick="scrollTo('ch17-inhibitors')">Inhibitors</a>
+      <a class="toc-link" onclick="scrollTo('ch17-mcq')">Practice MCQs</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-ch" data-ch="18">Chapter 18</div>
+      <a class="toc-link" onclick="scrollTo('ch18-overview')">Overview</a>
+      <a class="toc-link" onclick="scrollTo('ch18-prokaryotic')">Prokaryotic Regulation</a>
+      <a class="toc-link" onclick="scrollTo('ch18-eukaryotic')">Eukaryotic Regulation</a>
+      <a class="toc-link" onclick="scrollTo('ch18-chromatin')">Chromatin & Epigenetics</a>
+      <a class="toc-link" onclick="scrollTo('ch18-silencing')">Gene Silencing</a>
+      <a class="toc-link" onclick="scrollTo('ch18-mcq')">Practice MCQs</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-ch" data-ch="19">Chapter 19</div>
+      <a class="toc-link" onclick="scrollTo('ch19-overview')">Overview</a>
+      <a class="toc-link" onclick="scrollTo('ch19-hostpath')">Host-Pathogen</a>
+      <a class="toc-link" onclick="scrollTo('ch19-receptors')">Receptors & Signaling</a>
+      <a class="toc-link" onclick="scrollTo('ch19-gpcr')">GPCR Pathways</a>
+      <a class="toc-link" onclick="scrollTo('ch19-second')">Second Messengers</a>
+      <a class="toc-link" onclick="scrollTo('ch19-plant')">Plant & Bacterial</a>
+      <a class="toc-link" onclick="scrollTo('ch19-mcq')">Practice MCQs</a>
+    </div>
+  </aside>
+
+  <main>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 15: DNA REPLICATION, REPAIR & RECOMBINATION    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="chapter ch-15 active" id="ch15">
+
+    <div class="ch-header">
+      <div class="ch-badge">Chapter 15</div>
+      <h1>DNA Replication, Repair &amp; Recombination</h1>
+      <p class="ch-subtitle">Mechanisms ensuring faithful duplication of genetic information, correction of damage, and controlled exchange of genetic sequences.</p>
+      <div class="ch-meta">
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>Part A: General Biotechnology — Section 4a</span>
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>High Frequency in BET</span>
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>~8–10 questions expected</span>
+      </div>
+    </div>
+
+    <div class="objectives" id="ch15-overview">
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Define the unit of replication and describe origin firing in prokaryotes and eukaryotes</li>
+        <li>List all key enzymes at the replication fork and describe their roles precisely</li>
+        <li>Explain the leading- and lagging-strand synthesis with Okazaki fragments</li>
+        <li>Describe fidelity mechanisms: proofreading by DNA Pol III, mismatch repair</li>
+        <li>Classify extrachromosomal replicons and their replication mechanisms</li>
+        <li>Compare all six major DNA damage repair pathways with examples</li>
+        <li>Distinguish homologous recombination from site-specific recombination</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch15-units">15.1 Units of Replication</h2>
+
+    <h3 class="subsection">The Replicon Concept</h3>
+    <p>A <span class="term">replicon</span> is the smallest unit of DNA that is replicated as a single unit from a single origin of replication (<em>ori</em>). Every chromosome of every organism is organized into one or more replicons.</p>
+
+    <ul class="content-list">
+      <li><strong>Prokaryotes (E. coli):</strong> Single circular chromosome with <strong>one origin</strong> — <em>oriC</em> (~245 bp). The cell has only one replicon per chromosome.</li>
+      <li><strong>Eukaryotes:</strong> Each chromosome has <strong>multiple origins</strong> (hundreds to thousands) firing at different times during S phase. A human cell has ~30,000–50,000 origins across 46 chromosomes.</li>
+      <li><strong>Why multiple origins in eukaryotes?</strong> The genome is much larger (~3,000 Mb vs ~4.6 Mb for <em>E. coli</em>); single-origin replication would take weeks. Multiple origins firing concurrently reduces S phase to ~8 hours.</li>
+    </ul>
+
+    <h3 class="subsection">Origin Structure: oriC in E. coli</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Description</th><th>Significance</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GATC repeats</strong></td><td>11 GATC methylation sites</td><td>Dam methylase status regulates origin firing (hemimethylated after replication)</td></tr>
+          <tr><td><strong>DnaA boxes</strong></td><td>13-mer & 9-mer repeat sequences</td><td>DnaA protein binds 9-mer boxes; cooperative binding opens duplex</td></tr>
+          <tr><td><strong>AT-rich region</strong></td><td>Three 13-mer repeats</td><td>Low Tm facilitates strand separation (DNA melting)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <h4>Key Concept: Licensing of Origins</h4>
+      <ul>
+        <li>In eukaryotes, each origin can fire <strong>only once per cell cycle</strong> — this prevents re-replication</li>
+        <li>Pre-replication complex (pre-RC) assembled in G1: ORC → Cdc6/Cdt1 → MCM2–7 helicase loading</li>
+        <li>At S phase entry: CDK and DDK phosphorylate MCM → activates helicase, discharges Cdc6/Cdt1 → prevents re-licensing</li>
+        <li>Geminin (in animals) inhibits Cdt1 after S phase begins → additional safeguard</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch15-enzymes">15.2 Enzymes at the Replication Fork</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Enzyme</th><th>Function</th><th>Prokaryote Equivalent</th><th>Eukaryote Equivalent</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Helicase</strong></td><td>Unwinds double helix at fork; moves 5'→3' on lagging strand template</td><td>DnaB (hexameric ring)</td><td>MCM2–7 complex</td></tr>
+          <tr><td><strong>Primase</strong></td><td>Synthesizes short RNA primers (~5–10 nt); provides free 3'-OH for DNA Pol</td><td>DnaG</td><td>Polα-primase complex</td></tr>
+          <tr><td><strong>DNA Pol III (Pol δ/ε)</strong></td><td>Main replicative polymerase; 5'→3' synthesis; 3'→5' proofreading exonuclease</td><td>DNA Pol III holoenzyme</td><td>Pol δ (lagging), Pol ε (leading)</td></tr>
+          <tr><td><strong>DNA Pol I (RNase H + FEN1)</strong></td><td>Removes RNA primers; fills gap</td><td>DNA Pol I (5'→3' exonuclease)</td><td>RNase H1 + FEN1 (flap endonuclease)</td></tr>
+          <tr><td><strong>DNA Ligase</strong></td><td>Seals nicks between Okazaki fragments</td><td>NAD⁺-dependent</td><td>ATP-dependent</td></tr>
+          <tr><td><strong>SSB (RPA)</strong></td><td>Stabilizes ssDNA, prevents secondary structures</td><td>SSB (tetramer)</td><td>RPA (heterotrimer)</td></tr>
+          <tr><td><strong>Topoisomerase I</strong></td><td>Relaxes supercoils ahead of fork (transient nick)</td><td>—</td><td>Topo I</td></tr>
+          <tr><td><strong>Topoisomerase II (Gyrase)</strong></td><td>Removes (+) supercoils ahead of fork; decatenates daughter chromosomes</td><td>DNA Gyrase (Topo II); target of fluoroquinolone antibiotics</td><td>Topo II</td></tr>
+          <tr><td><strong>PCNA (β-clamp)</strong></td><td>Sliding clamp; tethers polymerase to template for processivity</td><td>β-clamp (homodimer)</td><td>PCNA (homotrimer)</td></tr>
+          <tr><td><strong>RFC (γ-complex)</strong></td><td>Clamp loader; loads β-clamp/PCNA onto DNA using ATP hydrolysis</td><td>γ-complex</td><td>RFC</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="high-yield">
+      <h4>⚡ High Yield: Frequently Tested Enzyme Facts</h4>
+      <ul>
+        <li>DNA polymerases <strong>cannot initiate</strong> a new chain — they only extend existing primers</li>
+        <li>DNA Pol I (prokaryote) has three activities: 5'→3' polymerase, 3'→5' exonuclease (proofreading), 5'→3' exonuclease (primer removal)</li>
+        <li>DNA Pol III (E. coli) has the ε subunit for 3'→5' proofreading</li>
+        <li>Gyrase is the only Topo II that can introduce negative supercoils (uses ATP)</li>
+        <li>Telomerase is a reverse transcriptase with its own RNA template (TERC)</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch15-mechanism">15.3 Mechanism of Replication</h2>
+
+    <h3 class="subsection">Overview: Semiconservative Replication</h3>
+    <p>Each daughter DNA molecule contains one <strong>parental strand</strong> and one <strong>newly synthesized strand</strong>. This was proven by the <strong>Meselson-Stahl experiment (1958)</strong> using ¹⁵N/¹⁴N density labeling and CsCl equilibrium centrifugation.</p>
+
+    <h3 class="subsection">Replication Fork Dynamics</h3>
+
+    <div class="diagram-wrap">
+      <svg class="flow" viewBox="0 0 680 340" role="img">
+        <title>Replication fork structure</title>
+        <desc>Diagram showing leading and lagging strand synthesis, Okazaki fragments, and key enzymes at the replication fork</desc>
+        <defs>
+          <marker id="arr15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Parental DNA strands -->
+        <text x="340" y="26" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="13" font-weight="600" fill="#1a1814">Replication Fork Structure</text>
+        <!-- Parent strands -->
+        <line x1="60" y1="75" x2="340" y2="75" stroke="#2d5016" stroke-width="4" stroke-linecap="round"/>
+        <line x1="60" y1="95" x2="340" y2="95" stroke="#1a3a5c" stroke-width="4" stroke-linecap="round"/>
+        <text x="40" y="79" text-anchor="end" font-family="Source Sans 3,sans-serif" font-size="11" fill="#2d5016">5'</text>
+        <text x="40" y="99" text-anchor="end" font-family="Source Sans 3,sans-serif" font-size="11" fill="#1a3a5c">3'</text>
+        <!-- Fork point -->
+        <circle cx="340" cy="85" r="8" fill="#7a4500"/>
+        <text x="352" y="82" font-family="Source Sans 3,sans-serif" font-size="11" fill="#7a4500">Fork</text>
+        <!-- Helicase -->
+        <rect x="298" y="62" width="30" height="46" rx="15" fill="#e8a840" stroke="#7a4500" stroke-width="1"/>
+        <text x="313" y="90" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="9" font-weight="700" fill="#7a4500">DnaB</text>
+        <!-- Leading strand synthesis -->
+        <line x1="340" y1="75" x2="620" y2="75" stroke="#2d5016" stroke-width="2.5" stroke-dasharray="6,3" stroke-linecap="round"/>
+        <text x="480" y="63" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" font-weight="600" fill="#2d5016">Leading strand (continuous synthesis 5'→3')</text>
+        <!-- Pol for leading strand -->
+        <rect x="460" y="78" width="52" height="22" rx="5" fill="#e8f0df" stroke="#2d5016" stroke-width="1"/>
+        <text x="486" y="93" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#2d5016">Pol III / ε</text>
+        <!-- Lagging strand template -->
+        <line x1="340" y1="95" x2="620" y2="95" stroke="#1a3a5c" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Okazaki fragments -->
+        <line x1="490" y1="135" x2="610" y2="135" stroke="#5b8ec4" stroke-width="3" stroke-linecap="round"/>
+        <line x1="370" y1="155" x2="490" y2="155" stroke="#5b8ec4" stroke-width="3" stroke-linecap="round"/>
+        <!-- RNA primers (red) -->
+        <line x1="610" y1="135" x2="630" y2="135" stroke="#d46060" stroke-width="4" stroke-linecap="round"/>
+        <line x1="490" y1="155" x2="510" y2="155" stroke="#d46060" stroke-width="4" stroke-linecap="round"/>
+        <text x="630" y="140" font-family="Source Sans 3,sans-serif" font-size="10" fill="#d46060">RNA primer</text>
+        <text x="510" y="160" font-family="Source Sans 3,sans-serif" font-size="10" fill="#d46060">RNA primer</text>
+        <!-- Labels for Okazaki -->
+        <text x="550" y="128" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#1a3a5c">Okazaki fragment n</text>
+        <text x="430" y="148" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#1a3a5c">Okazaki fragment n-1</text>
+        <text x="340" y="175" font-family="Source Sans 3,sans-serif" font-size="11" font-weight="600" fill="#1a3a5c">Lagging strand (discontinuous)</text>
+        <!-- SSB -->
+        <rect x="355" y="105" width="110" height="18" rx="4" fill="#deeaf8" stroke="#5b8ec4" stroke-width="0.5"/>
+        <text x="410" y="117" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#1a3a5c">SSB proteins stabilize ssDNA</text>
+        <!-- Arrows indicating direction -->
+        <line x1="420" y1="75" x2="560" y2="75" stroke="#2d5016" stroke-width="1" marker-end="url(#arr15)"/>
+        <line x1="560" y1="135" x2="420" y2="135" stroke="#1a3a5c" stroke-width="1" marker-end="url(#arr15)"/>
+        <!-- Legend -->
+        <line x1="60" y1="220" x2="100" y2="220" stroke="#2d5016" stroke-width="4"/>
+        <text x="108" y="225" font-family="Source Sans 3,sans-serif" font-size="11" fill="#2d5016">Leading (template)</text>
+        <line x1="60" y1="240" x2="100" y2="240" stroke="#1a3a5c" stroke-width="4"/>
+        <text x="108" y="245" font-family="Source Sans 3,sans-serif" font-size="11" fill="#1a3a5c">Lagging (template)</text>
+        <line x1="60" y1="260" x2="100" y2="260" stroke="#5b8ec4" stroke-width="4"/>
+        <text x="108" y="265" font-family="Source Sans 3,sans-serif" font-size="11" fill="#5b8ec4">New DNA (Okazaki)</text>
+        <line x1="60" y1="280" x2="100" y2="280" stroke="#d46060" stroke-width="4"/>
+        <text x="108" y="285" font-family="Source Sans 3,sans-serif" font-size="11" fill="#d46060">RNA primer</text>
+        <rect x="240" y="210" width="110" height="22" rx="5" fill="#e8a840"/>
+        <text x="295" y="225" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" font-weight="700" fill="#7a4500">DnaB Helicase</text>
+      </svg>
+      <figcaption>Fig 15.1 — Replication fork showing leading (continuous) and lagging (discontinuous, Okazaki fragment) strand synthesis. Note RNA primers (red) at each Okazaki fragment.</figcaption>
+    </div>
+
+    <h3 class="subsection">Step-by-Step: Initiation in E. coli</h3>
+    <div class="pathway">
+<strong>1. Initiation:</strong><br/>
+DnaA-ATP binds 9-mer boxes at oriC (x5) → cooperative assembly<br/>
+<span class="arrow">  ↓</span><br/>
+DnaA melts 13-mer AT-rich repeats → ssDNA bubble forms<br/>
+<span class="arrow">  ↓</span><br/>
+DnaC loads DnaB (helicase) as hexameric rings onto each strand<br/>
+<span class="arrow">  ↓</span><br/>
+Two forks created → bidirectional replication begins<br/><br/>
+
+<strong>2. Elongation:</strong><br/>
+DnaG primase → lays RNA primer (~5–10 nt) on each strand<br/>
+<span class="arrow">  ↓</span><br/>
+DNA Pol III holoenzyme → extends primer; β-clamp ensures processivity (~500,000 nt without dissociating)<br/>
+<span class="arrow">  ↓</span><br/>
+Leading strand: continuous synthesis toward fork<br/>
+Lagging strand: discontinuous Okazaki fragments (~1,000–2,000 nt in prokaryotes; ~150–200 nt in eukaryotes)<br/><br/>
+
+<strong>3. Primer removal & ligation:</strong><br/>
+DNA Pol I: 5'→3' exonuclease removes RNA primer → fills gap with DNA<br/>
+<span class="arrow">  ↓</span><br/>
+DNA Ligase (NAD⁺-dependent in bacteria): seals nick between adjacent fragments
+    </div>
+
+    <h3 class="subsection">Eukaryotic Differences</h3>
+    <ul class="content-list">
+      <li><strong>Multiple origins (ARS elements</strong> in yeast — Autonomously Replicating Sequences)</li>
+      <li>Initiator proteins: ORC (Origin Recognition Complex) marks origins year-round; Cdc6, Cdt1, MCM2–7 loaded in G1</li>
+      <li>Pol α-primase synthesizes RNA-DNA hybrid primer (~8 nt RNA + ~20 nt DNA)</li>
+      <li>Pol δ (lagging strand) and Pol ε (leading strand) are main replicative polymerases</li>
+      <li>Okazaki fragments are shorter (~150–200 nt) due to nucleosomal DNA compaction</li>
+      <li>Histone chaperones (CAF-1, Asf1) deposit histones onto nascent DNA immediately</li>
+      <li><strong>Telomere replication</strong> requires telomerase (TERT + TERC) to prevent chromosome shortening</li>
+    </ul>
+
+    <div class="high-yield">
+      <h4>⚡ Telomere Problem — Highly Tested</h4>
+      <ul>
+        <li>DNA Pol cannot replicate the very 5' end of linear chromosomes → chromosomes shorten each division</li>
+        <li>Telomerase: reverse transcriptase; TERC (RNA) serves as template; TERT is catalytic subunit</li>
+        <li>Adds TTAGGG repeats (vertebrates) to 3' end → allows complete replication of lagging strand</li>
+        <li>Active in stem cells, germline, and cancer cells; silenced in most somatic cells → replicative senescence</li>
+        <li>Telomere-binding proteins: TRF1, TRF2, POT1 (form shelterin complex)</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch15-fidelity">15.4 Fidelity of Replication</h2>
+
+    <p>The error rate of DNA replication is ~10⁻⁹ to 10⁻¹⁰ errors per base pair. This extraordinary accuracy is achieved through three mechanisms:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mechanism</th><th>Error Reduction</th><th>Enzyme/Process</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Base selection</strong></td><td>~10⁻⁵</td><td>DNA Pol only incorporates correct dNTP (Km difference, induced fit)</td></tr>
+          <tr><td><strong>2. Proofreading (3'→5' exonuclease)</strong></td><td>~10⁻²</td><td>DNA Pol III (ε subunit in E. coli); Pol δ (exonuclease domain)</td></tr>
+          <tr><td><strong>3. Mismatch Repair (MMR)</strong></td><td>~10⁻³</td><td>MutS (detects mismatch), MutL (recruits MutH), MutH (nicks unmethylated strand); in eukaryotes: MSH2/6, MLH1, PMS2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Mismatch Repair — Detailed Mechanism</h3>
+    <div class="pathway">
+MutS homodimer slides along DNA → recognizes mismatched base or insertion/deletion loop<br/>
+<span class="arrow">  ↓</span><br/>
+MutS recruits MutL (ATP hydrolysis drives conformational change)<br/>
+<span class="arrow">  ↓</span><br/>
+MutH is activated → cleaves unmethylated (newly synthesized) strand at hemimethylated GATC site<br/>
+<span class="arrow">  ↓</span><br/>
+Helicase UvrD unwinds from nick past mismatch; ExoI/VII/X digests the excised strand<br/>
+<span class="arrow">  ↓</span><br/>
+DNA Pol III re-synthesizes; Ligase seals
+    </div>
+
+    <div class="caution">
+      <h4>⚠ Frequently Confused</h4>
+      <p><strong>MutH distinguishes new from old strand</strong> by methylation status. Dam methylase (methylates GATC adenine) acts on old strand; new strand is transiently unmethylated → MutH cleaves unmethylated strand → only new (erroneous) strand is removed. Eukaryotes lack Dam/MutH — strand discrimination uses nicks in the new strand.</p>
+    </div>
+
+    <h2 class="section" id="ch15-extrachrom">15.5 Extrachromosomal Replicons</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Replicon</th><th>Type</th><th>Replication Mode</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Plasmids</strong></td><td>Circular dsDNA</td><td>ColE1: unidirectional, primer RNA II; pBR322: ColE1 origin; F plasmid: θ-mode then rolling circle during conjugation</td><td>pUC19, Ti plasmid</td></tr>
+          <tr><td><strong>Rolling Circle (σ)</strong></td><td>dsDNA</td><td>Nick on one strand → 5' end rolled out; new strand synthesized on displaced 3' end</td><td>φX174 (dsDNA RF stage), M13 phage, F plasmid conjugation, geminivirus</td></tr>
+          <tr><td><strong>Linear plasmids</strong></td><td>Linear dsDNA</td><td>Telomere proteins covalently attached to 5' end; used as primer</td><td>Streptomyces linear plasmids, Borrelia chromosomes</td></tr>
+          <tr><td><strong>Mitochondrial DNA</strong></td><td>Circular dsDNA (in most eukaryotes)</td><td>D-loop (displacement loop) replication; two origins: OH and OL, asynchronous</td><td>Vertebrate mtDNA (~16.5 kb)</td></tr>
+          <tr><td><strong>Chloroplast DNA</strong></td><td>Circular dsDNA</td><td>D-loop/θ-mode at multiple origins</td><td>Tobacco cpDNA (~155 kb)</td></tr>
+          <tr><td><strong>Retroviruses</strong></td><td>RNA → dsDNA</td><td>Reverse transcriptase: RNA → (+)ssDNA → dsDNA → integrates (provirus)</td><td>HIV, HTLV</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section" id="ch15-repair">15.6 DNA Damage and Repair Mechanisms</h2>
+
+    <h3 class="subsection">Types of DNA Damage</h3>
+    <ul class="content-list">
+      <li><strong>Depurination:</strong> spontaneous loss of purine base (~10,000/cell/day)</li>
+      <li><strong>Deamination:</strong> cytosine → uracil; 5-methylcytosine → thymine</li>
+      <li><strong>Oxidative damage:</strong> 8-oxoguanine (from ROS); pair with A → G:C → T:A transversion</li>
+      <li><strong>UV-induced:</strong> Cyclobutane pyrimidine dimers (CPD); 6-4 photoproducts between adjacent pyrimidines</li>
+      <li><strong>Alkylation:</strong> methylation of N7-G or O⁶-G by chemicals (EMS, MNNG)</li>
+      <li><strong>Double-strand breaks (DSB):</strong> ionizing radiation, replication fork collapse; most dangerous lesion</li>
+      <li><strong>Crosslinks:</strong> intra- or interstrand crosslinks (cisplatin, mitomycin C, psoralen)</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Repair Pathway</th><th>Lesion Repaired</th><th>Key Enzymes/Players</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Direct Repair</strong></td><td>O⁶-methylguanine; CPDs</td><td>MGMT (methylguanine methyltransferase); Photolyase (light-activated, not in placental mammals)</td><td>Single enzyme, no excision; MGMT is suicide enzyme — accepts methyl group permanently</td></tr>
+          <tr><td><strong>Base Excision Repair (BER)</strong></td><td>Oxidized, deaminated, alkylated bases; abasic sites (AP sites)</td><td>DNA Glycosylase (cleaves glycosidic bond) → AP endonuclease (APE1) → DNA Pol β → Ligase III</td><td>Short-patch (1 nt) vs long-patch (2–13 nt, uses Pol δ/ε). Most common repair pathway (~20,000 lesions/cell/day)</td></tr>
+          <tr><td><strong>Nucleotide Excision Repair (NER)</strong></td><td>Bulky adducts: CPDs, 6-4 PP, cisplatin crosslinks</td><td>GG-NER: XPC-RAD23B recognition; TC-NER: RNAP stalling activates CSA/CSB; TFIIH helicase (XPB, XPD); XPA, RPA; XPG + XPF-ERCC1 nucleases excise ~25–30 nt oligonucleotide</td><td>Defects cause Xeroderma Pigmentosum (XP genes A–G, XPV); Cockayne syndrome (CSB defect in TC-NER)</td></tr>
+          <tr><td><strong>Mismatch Repair (MMR)</strong></td><td>Replication errors: mismatches, insertions, deletions</td><td>MutS (MSH2/6), MutL (MLH1/PMS2), MutH, UvrD</td><td>Defects cause Lynch syndrome (hereditary colorectal cancer); microsatellite instability (MSI) is hallmark</td></tr>
+          <tr><td><strong>Homologous Recombination (HR)</strong></td><td>DSBs (S and G2 phase); stalled replication forks; interstrand crosslinks</td><td>MRN complex (MRE11-RAD50-NBS1) → 5'→3' resection (CtIP, Exo1) → RPA→RAD51 filament (mediators: BRCA1/2) → D-loop strand invasion → synthesis → Holliday junction resolution</td><td>Uses sister chromatid as template → error-free; defects in BRCA1/2 → hereditary breast/ovarian cancer</td></tr>
+          <tr><td><strong>Non-Homologous End Joining (NHEJ)</strong></td><td>DSBs (G1 phase, all cell cycle)</td><td>Ku70/Ku80 binds broken ends → recruits DNA-PKcs → Artemis nuclease → DNA Pol μ/λ → Ligase IV/XRCC4/XLF seals</td><td>Does NOT require homology → error-prone (can introduce deletions/insertions); major pathway in G1; V(D)J recombination uses NHEJ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mnemonic">
+      <h4>🧠 Mnemonic: NER vs BER</h4>
+      <p class="mnemonic-text">"NER Notices Enormous Rearrangements" → NER handles Bulky adducts (big lesions)</p>
+      <p style="margin-top:8px">"BER Battles Every Routine base mistake" → BER handles small, common base changes</p>
+    </div>
+
+    <h2 class="section" id="ch15-recomb">15.7 Recombination</h2>
+
+    <h3 class="subsection">Homologous Recombination (HR)</h3>
+    <p>HR occurs between two DNA molecules sharing extensive sequence homology. It is the primary mechanism for DSB repair in S/G2 phase and generates genetic diversity during meiosis.</p>
+
+    <div class="pathway">
+<strong>Holliday Model (Classical):</strong><br/>
+Two homologous duplex DNAs align<br/>
+<span class="arrow">  ↓</span><br/>
+Single-strand nick on same-polarity strand of each molecule<br/>
+<span class="arrow">  ↓</span><br/>
+Strand exchange → formation of heteroduplex<br/>
+<span class="arrow">  ↓</span><br/>
+Branch migration (RuvA/RuvB in bacteria) → extends heteroduplex region<br/>
+<span class="arrow">  ↓</span><br/>
+Holliday junction (HJ): X-shaped 4-way junction<br/>
+<span class="arrow">  ↓</span><br/>
+Resolution by RuvC (in bacteria; GEN1/MUS81 in eukaryotes):<br/>
+  - Horizontal cut → non-crossover (splice) products<br/>
+  - Vertical cut → crossover products<br/><br/>
+
+<strong>DSBR Model (DSB Repair — synthesis-dependent strand annealing):</strong><br/>
+DSB → 5'→3' exonucleolytic resection → 3' ssDNA tails<br/>
+<span class="arrow">  ↓</span><br/>
+RAD51 (bacterial RecA analog) loads onto ssDNA (with BRCA2 mediator)<br/>
+<span class="arrow">  ↓</span><br/>
+Strand invasion into intact homolog → D-loop formation<br/>
+<span class="arrow">  ↓</span><br/>
+DNA synthesis using intact strand as template<br/>
+<span class="arrow">  ↓</span><br/>
+Second-end capture → double Holliday junction (dHJ)<br/>
+<span class="arrow">  ↓</span><br/>
+Resolution: crossover or dissolution (BLM helicase → non-crossover)
+    </div>
+
+    <h3 class="subsection">Site-Specific Recombination</h3>
+    <ul class="content-list">
+      <li>Occurs between short specific sequences (~20–30 bp) called <strong>recombination sites</strong></li>
+      <li><strong>Mechanism:</strong> tyrosine or serine recombinases; no free DNA ends; coordinated strand exchange</li>
+      <li><strong>Examples:</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li><strong>λ-phage integration:</strong> Int (integrase, tyrosine recombinase) catalyzes recombination between attP (phage) and attB (bacterial chromosome) → lysogeny; excision uses Int + Xis</li>
+          <li><strong>Cre-loxP system:</strong> Cre recombinase (tyrosine); loxP sites (34 bp); widely used in conditional knockouts</li>
+          <li><strong>Flp-FRT system:</strong> Flp recombinase from yeast 2μ plasmid; FRT sites (34 bp); used in Drosophila genetics</li>
+          <li><strong>V(D)J recombination:</strong> RAG1/RAG2 recombinase catalyzes joining of variable, diversity, joining gene segments; RSS (recombination signal sequences) 12/23 rule; NHEJ completes joining → generates antibody diversity</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>Homologous Recombination</h4>
+        <ul>
+          <li>Requires long regions of homology</li>
+          <li>S/G2 phase (sister chromatid template)</li>
+          <li>Error-free repair</li>
+          <li>Key proteins: RAD51, BRCA1/2, MRN</li>
+          <li>Meiotic crossing-over</li>
+          <li>Generates genetic diversity</li>
+        </ul>
+      </div>
+      <div class="compare-box">
+        <h4>Site-Specific Recombination</h4>
+        <ul>
+          <li>Only ~20–30 bp recognition sequence needed</li>
+          <li>Any cell cycle phase</li>
+          <li>Precise, programmed rearrangements</li>
+          <li>Key proteins: Tyrosine/Serine recombinases</li>
+          <li>V(D)J, phage integration/excision</li>
+          <li>No extensive homology required</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RAPID REVISION -->
+    <div class="rapid-rev">
+      <h4>⚡ Rapid Revision — Chapter 15</h4>
+      <ul>
+        <li>E. coli chromosome: single origin <em>oriC</em>; DnaA, DnaB, DnaC, DnaG are key initiation proteins</li>
+        <li>DNA Pol III: main replicative; 3'→5' proofreading (ε subunit); β-clamp for processivity</li>
+        <li>Primase (DnaG): synthesizes RNA primer; only enzyme that can start new chains</li>
+        <li>Okazaki fragments: ~1000–2000 nt prokaryotes; ~150–200 nt eukaryotes</li>
+        <li>Telomerase: TERT + TERC; adds TTAGGG repeats; active in cancer</li>
+        <li>BER: glycosylase → APE1 → Pol β → Ligase III (small base modifications)</li>
+        <li>NER: recognizes bulky adducts; XP proteins; excises ~25–30 nt oligonucleotide</li>
+        <li>MMR: MutSLH; methylation discriminates old from new strand; Lynch syndrome</li>
+        <li>HR: error-free; RAD51; BRCA1/2; uses sister chromatid; S/G2 phase</li>
+        <li>NHEJ: error-prone; Ku70/80; DNA-PKcs; G1 phase; V(D)J recombination</li>
+      </ul>
+    </div>
+
+    <!-- MCQ SECTION -->
+    <div class="mcq-section" id="ch15-mcq">
+      <h3>Practice MCQs — Chapter 15</h3>
+
+      <div class="mcq">
+        <div class="mcq-q">1. Which enzyme is responsible for removing RNA primers during prokaryotic DNA replication?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. DNA Pol III</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. DNA Pol I</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. RNase H</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. DNA Ligase</div>
+        </div>
+        <div class="mcq-explanation">DNA Pol I uses its 5'→3' exonuclease activity to remove RNA primers (Nick Translation). It simultaneously fills the gap with DNA using its 5'→3' polymerase activity. RNase H also removes primers but DNA Pol I is the primary enzyme in prokaryotes that also fills the gap.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">2. The Meselson-Stahl experiment demonstrated that DNA replication is:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Conservative</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Semiconservative</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Dispersive</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Conservative and Dispersive</div>
+        </div>
+        <div class="mcq-explanation">The 1958 Meselson-Stahl experiment used ¹⁵N/¹⁴N labeling in E. coli and CsCl density-gradient centrifugation. After one generation: a single hybrid band (¹⁵N-¹⁴N) was seen, proving semiconservative replication. After two generations: equal bands of hybrid and light (¹⁴N-¹⁴N) confirmed this conclusively.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">3. Xeroderma Pigmentosum (XP) results from defects in which repair pathway?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Base Excision Repair</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. Mismatch Repair</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">C. Nucleotide Excision Repair</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Non-Homologous End Joining</div>
+        </div>
+        <div class="mcq-explanation">XP patients have mutations in XPA through XPG genes, all encoding NER components. NER repairs bulky DNA adducts especially UV-induced cyclobutane pyrimidine dimers (CPDs). XP patients are exquisitely sensitive to sunlight and have ~1000× increased risk of skin cancers.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">4. Which of the following correctly describes the β-clamp?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Unwinds the DNA duplex at the replication fork</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. Synthesizes RNA primers on the lagging strand</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">C. Increases processivity of DNA Pol III by tethering it to DNA</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Removes supercoils ahead of the replication fork</div>
+        </div>
+        <div class="mcq-explanation">The β-clamp (homodimer in prokaryotes; PCNA homotrimer in eukaryotes) is a sliding clamp. It forms a ring around DNA and tethers the polymerase, allowing it to remain associated with the template during elongation — increasing processivity from ~10 nt to >500,000 nt per binding event.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">5. Lynch syndrome (HNPCC) is caused by mutations in which DNA repair pathway?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. NER</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. HR</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. BER</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">D. MMR</div>
+        </div>
+        <div class="mcq-explanation">Lynch syndrome (Hereditary Non-Polyposis Colorectal Cancer) results from germline mutations in MMR genes: MLH1, MSH2, MSH6, or PMS2. MMR defects lead to microsatellite instability (MSI) — a diagnostic hallmark. Patients have increased risk of colorectal, endometrial, and other cancers.</div>
+      </div>
+    </div>
+  </div>
+  <!-- END CHAPTER 15 -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 16: TRANSCRIPTION & RNA PROCESSING             -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="chapter ch-16" id="ch16">
+
+    <div class="ch-header">
+      <div class="ch-badge">Chapter 16</div>
+      <h1>Transcription &amp; RNA Processing</h1>
+      <p class="ch-subtitle">Mechanisms of RNA synthesis from DNA templates in prokaryotes and eukaryotes, regulatory machinery, and post-transcriptional modifications.</p>
+      <div class="ch-meta">
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>Part A: General Biotechnology — Section 4b</span>
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>~7–9 questions expected</span>
+      </div>
+    </div>
+
+    <div class="objectives" id="ch16-overview">
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Compare RNA polymerases across prokaryotes and eukaryotes with subunit composition and inhibitors</li>
+        <li>Describe all steps of prokaryotic transcription: initiation, elongation, termination (Rho-dependent and independent)</li>
+        <li>Explain eukaryotic transcription: promoter elements, general TFs, enhancers, locus control regions</li>
+        <li>Describe all steps of pre-mRNA processing: 5'-capping, polyadenylation, splicing (GT-AG rule, snRNPs)</li>
+        <li>Classify and describe functions of all RNA types: mRNA, tRNA, rRNA, snRNA, snoRNA, miRNA, siRNA, lncRNA</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch16-rnap">16.1 RNA Polymerases</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>RNA Polymerase</th><th>Location</th><th>Products</th><th>Inhibitor</th><th>Key Facts</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Prokaryotic RNAP</strong></td><td>Cytoplasm (bacteria)</td><td>All RNA (mRNA, rRNA, tRNA)</td><td>Rifampicin (binds β-subunit, blocks initiation); Streptolydigin (elongation)</td><td>Core: α₂ββ'ω; Holoenzyme: core + σ factor; Requires σ for promoter recognition</td></tr>
+          <tr><td><strong>RNAP I</strong></td><td>Nucleolus</td><td>Pre-rRNA (28S, 18S, 5.8S precursor = 45S)</td><td>Actinomycin D (high conc.)</td><td>~50% of total transcription; tandemly repeated rDNA genes</td></tr>
+          <tr><td><strong>RNAP II</strong></td><td>Nucleoplasm</td><td>Pre-mRNA, most snRNAs, miRNA precursors</td><td>α-Amanitin (very high sensitivity ~10 nM)</td><td>Largest subunit (RPB1) has CTD (C-terminal domain) with heptapeptide repeats YSPTSPS; CTD phosphorylation on Ser5 for capping, Ser2 for elongation</td></tr>
+          <tr><td><strong>RNAP III</strong></td><td>Nucleoplasm</td><td>tRNA, 5S rRNA, snRNA U6, 7SL RNA</td><td>α-Amanitin (low sensitivity ~1 μM)</td><td>Internal promoters (A and B boxes) for tRNA genes; external for some snRNAs</td></tr>
+          <tr><td><strong>Mitochondrial RNAP</strong></td><td>Mitochondria</td><td>Mitochondrial RNAs</td><td>Rifampicin (low sensitivity)</td><td>Single subunit; resembles phage T7 RNAP; requires mitochondrial TFs (TFAM, TFB1M, TFB2M)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section" id="ch16-prokaryotic">16.2 Prokaryotic Transcription</h2>
+
+    <h3 class="subsection">Promoter Structure</h3>
+    <p>Bacterial promoters are located upstream of the transcription start site (TSS, designated +1). Key elements:</p>
+
+    <div class="pathway">
+5' — [ <strong>−35 element</strong> (TTGACA) ] — 17 bp spacer — [ <strong>−10 element (Pribnow Box)</strong> (TATAAT) ] — 5–9 bp — [+1 TSS] — 3'
+    </div>
+
+    <ul class="content-list">
+      <li><strong>−35 element (TTGACA):</strong> recognized by σ⁷⁰ (σ factor, region 4); initial contact</li>
+      <li><strong>−10 element (TATAAT):</strong> recognized by σ⁷⁰ (region 2); melted to form open complex</li>
+      <li><strong>UP element:</strong> AT-rich sequence at −40 to −60; contacts α-CTD; enhances transcription ~100×</li>
+      <li><strong>Sigma (σ) factors:</strong> σ⁷⁰ (housekeeping); σ³² (heat shock, E. coli); σ⁵⁴ (nitrogen starvation); σ²⁸ (flagella); σ³⁸ (stationary phase)</li>
+    </ul>
+
+    <h3 class="subsection">Steps of Prokaryotic Transcription</h3>
+
+    <div class="pathway">
+<strong>1. Initiation:</strong><br/>
+σ factor binds core RNAP → holoenzyme formed<br/>
+<span class="arrow">  ↓</span><br/>
+Closed complex (RPc): holoenzyme binds dsDNA at −35 and −10<br/>
+<span class="arrow">  ↓</span><br/>
+Open complex (RPo): ~12–14 bp of DNA unwound at −10 → +2 (transcription bubble); requires no ATP<br/>
+<span class="arrow">  ↓</span><br/>
+Abortive initiation: RNAP synthesizes short transcripts (2–10 nt) and releases them<br/>
+<span class="arrow">  ↓</span><br/>
+Promoter clearance: RNAP escapes promoter (σ factor released); productive elongation begins<br/><br/>
+
+<strong>2. Elongation:</strong><br/>
+RNAP moves 3'→5' on template strand; synthesizes RNA 5'→3'<br/>
+Rate: ~40–80 nt/sec in E. coli<br/>
+Transcription bubble: ~12 bp; RNA-DNA hybrid: ~8–9 bp<br/><br/>
+
+<strong>3. Termination:</strong><br/>
+<strong>Intrinsic (Rho-independent):</strong><br/>
+GC-rich hairpin (stem-loop) in nascent RNA → RNAP pauses<br/>
+→ Followed by run of U's (A-U pairs are weak) → RNA released<br/><br/>
+<strong>Rho-dependent:</strong><br/>
+Rho factor (hexameric ATP-dependent helicase/translocase) binds rut (Rho utilization site) on mRNA<br/>
+→ Rho "chases" RNAP; catches paused RNAP → unwinds RNA-DNA hybrid → releases RNA
+    </div>
+
+    <div class="high-yield">
+      <h4>⚡ High Yield: Sigma Factors</h4>
+      <ul>
+        <li>σ⁷⁰ = housekeeping = recognizes −10 and −35</li>
+        <li>Heat shock response in E. coli: DnaK releases σ³² from inactive complex → σ³² active → HSP genes transcribed</li>
+        <li>Sporulation in B. subtilis: cascade of σ factors (σᴴ → σᴬ → σᴱ/σᶠ → σᴷ/σᴳ)</li>
+        <li>Anti-sigma factors (e.g., anti-σ FlgM) inhibit sigma activity</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch16-eukaryotic">16.3 Eukaryotic Transcription</h2>
+
+    <h3 class="subsection">Promoter Elements for RNAP II (mRNA genes)</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Position</th><th>Sequence</th><th>Recognized By</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TATA Box</strong></td><td>−25 to −30</td><td>TATAAA</td><td>TBP (TATA-binding protein) subunit of TFIID</td><td>Positions TSS; bends DNA ~90°; present in ~20–30% of genes</td></tr>
+          <tr><td><strong>Inr (Initiator)</strong></td><td>−3 to +5</td><td>PyPyCAPyPy</td><td>TFIID subunits (TAF1, TAF2)</td><td>Found in TATA-less promoters; determines TSS</td></tr>
+          <tr><td><strong>BRE</strong></td><td>−37 to −32</td><td>G/CG/CGCCC</td><td>TFIIB</td><td>Stabilizes PIC; determines directionality</td></tr>
+          <tr><td><strong>DPE (Downstream)</strong></td><td>+28 to +32</td><td>RGWYV</td><td>TAF6, TAF9</td><td>Found with Inr in TATA-less promoters</td></tr>
+          <tr><td><strong>GC Box</strong></td><td>Variable</td><td>GGGCGG</td><td>Sp1 transcription factor</td><td>Housekeeping gene promoters</td></tr>
+          <tr><td><strong>CAAT Box</strong></td><td>~−75</td><td>GGCCAATCT</td><td>NF-Y (CBF) transcription factor</td><td>Enhances basal transcription</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Pre-Initiation Complex (PIC) Assembly</h3>
+    <div class="pathway">
+TFIID (TBP + TAFs) binds TATA box → bends DNA<br/>
+<span class="arrow">  ↓</span><br/>
+TFIIA stabilizes TFIID (anti-repressor function)<br/>
+<span class="arrow">  ↓</span><br/>
+TFIIB bridges TFIID to RNAP II; recognizes BRE; sets directionality<br/>
+<span class="arrow">  ↓</span><br/>
+RNAP II–TFIIF complex recruited to promoter<br/>
+<span class="arrow">  ↓</span><br/>
+TFIIE recruits TFIIH; TFIIH: XPB/XPD helicases unwind DNA (requires ATP)<br/>
+<span class="arrow">  ↓</span><br/>
+TFIIH kinase (CDK7) phosphorylates CTD-Ser5 → promoter escape<br/>
+<span class="arrow">  ↓</span><br/>
+Elongation: CTD-Ser2 phosphorylated by CDK9 (P-TEFb); full elongation complex
+    </div>
+
+    <h3 class="subsection">Enhancers, Silencers, and Locus Control Regions</h3>
+    <ul class="content-list">
+      <li><strong>Enhancers:</strong> cis-acting elements; 100 bp to several kb in size; can be >100 kb from promoter; orientation- and position-independent; bound by activator proteins; looping model brings enhancer to promoter</li>
+      <li><strong>Silencers:</strong> opposite of enhancers; recruit repressor complexes; can silence from a distance</li>
+      <li><strong>Locus Control Regions (LCR):</strong> master regulatory element controlling an entire gene locus; example: β-globin LCR controls 5 genes across 100 kb; contains multiple DNase I hypersensitive sites; necessary for high-level, tissue-specific expression</li>
+      <li><strong>Insulators/Boundary elements:</strong> block enhancer-promoter communication; recruit CTCF (CCCTC-binding factor); organize topologically associating domains (TADs)</li>
+      <li><strong>Mediator complex:</strong> bridges activator TFs to GTFs and RNAP II; ~25 subunits; essential for activated transcription</li>
+    </ul>
+
+    <h2 class="section" id="ch16-processing">16.4 RNA Processing</h2>
+
+    <h3 class="subsection">5' Capping</h3>
+    <ul class="content-list">
+      <li>Occurs cotranscriptionally when transcript is ~20–25 nt long; RNAP II CTD Ser5 phosphorylation recruits capping enzymes</li>
+      <li><strong>Steps:</strong> RNA triphosphatase removes γ-phosphate from 5' end → Guanylyltransferase adds GMP in 5'-5' triphosphate linkage → Guanine-N7-methyltransferase methylates N7 position → additional 2'-O-methylation</li>
+      <li><strong>Functions:</strong> prevents 5' exonuclease degradation; promotes nuclear export; required for ribosome recognition (eIF4E binds cap)</li>
+    </ul>
+
+    <h3 class="subsection">3' Polyadenylation</h3>
+    <ul class="content-list">
+      <li><strong>Poly(A) signal (PAS):</strong> AAUAAA (canonical) located 10–30 nt upstream of cleavage site; recognized by CPSF (Cleavage and Polyadenylation Specificity Factor)</li>
+      <li>GU/U-rich element downstream of cleavage site recognized by CstF</li>
+      <li><strong>Steps:</strong> CPSF + CstF + CF Im/IIm assemble → endonucleolytic cleavage → poly(A) polymerase (PAP) adds ~200 A residues (non-templated); PABPN1 stimulates PAP</li>
+      <li><strong>Functions:</strong> protects 3' end; promotes nuclear export; regulates mRNA stability and translation (PABP binds poly(A) tail)</li>
+    </ul>
+
+    <h3 class="subsection">Pre-mRNA Splicing</h3>
+
+    <div class="key-box">
+      <h4>GT-AG Rule (Chambon's Rule)</h4>
+      <ul>
+        <li>Almost all introns begin with <strong>GU</strong> (5' splice site) and end with <strong>AG</strong> (3' splice site)</li>
+        <li>Branch point: A residue ~20–50 nt upstream of 3' SS; forms 2'-5' phosphodiester bond</li>
+        <li>Polypyrimidine tract: between branch point and 3' AG; binds U2AF65</li>
+        <li>U12-dependent (AT-AC) introns: minor class; GU → AU, AG → AC</li>
+      </ul>
+    </div>
+
+    <div class="pathway">
+<strong>Spliceosome Assembly (Major pathway, GU-AG):</strong><br/>
+U1 snRNP binds 5' splice site (GU)<br/>
+<span class="arrow">  ↓</span><br/>
+SF1/BBP binds branch point A; U2AF binds polypyrimidine tract and AG<br/>
+<span class="arrow">  ↓</span><br/>
+U2 snRNP replaces SF1 at branch point (ATP-dependent) → branch point A bulged out<br/>
+<span class="arrow">  ↓</span><br/>
+U4/U6·U5 tri-snRNP joins → PRESPLICEOSOME → SPLICEOSOME (B complex)<br/>
+<span class="arrow">  ↓</span><br/>
+Remodeling: U1 released, U6 base-pairs with 5' SS; U4 released (U6 activated)<br/>
+<span class="arrow">  ↓</span><br/>
+<strong>First transesterification:</strong> 2'-OH of branch point A attacks 5' SS phosphodiester → lariat intermediate + free exon 1 3'-OH<br/>
+<span class="arrow">  ↓</span><br/>
+<strong>Second transesterification:</strong> 3'-OH of exon 1 attacks 3' SS → exons joined; lariat intron released<br/>
+<span class="arrow">  ↓</span><br/>
+Lariat intron debranched, degraded; snRNPs recycled
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>snRNP</th><th>snRNA</th><th>Role in Splicing</th></tr></thead>
+        <tbody>
+          <tr><td>U1</td><td>U1 snRNA</td><td>Base-pairs with 5' splice site (GU); initial recognition</td></tr>
+          <tr><td>U2</td><td>U2 snRNA</td><td>Base-pairs with branch point sequence; bulges out branch point A</td></tr>
+          <tr><td>U4/U6</td><td>U4, U6 snRNAs</td><td>U4 keeps U6 inactive; U4 departure activates U6</td></tr>
+          <tr><td>U5</td><td>U5 snRNA</td><td>Aligns exon ends for second transesterification</td></tr>
+          <tr><td>U6</td><td>U6 snRNA</td><td>Most conserved; base-pairs with 5' SS after U1 departure; catalytic</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Alternative Splicing</h3>
+    <ul class="content-list">
+      <li>~95% of human multi-exon genes undergo alternative splicing; major source of proteome diversity</li>
+      <li><strong>Types:</strong> Exon skipping (most common); alternative 5' SS; alternative 3' SS; mutually exclusive exons; intron retention</li>
+      <li><strong>Regulators:</strong> SR proteins (serine-arginine rich; bind ESE — exonic splicing enhancers; promote inclusion); hnRNP proteins (bind ESS — exonic splicing silencers; promote skipping)</li>
+      <li>Example: Drosophila <em>doublesex</em> (dsx) gene: male vs female isoforms via sex-specific alternative splicing</li>
+      <li>NOVA1/2, RBFOX, PTBP1: neuronal splicing regulators</li>
+    </ul>
+
+    <h2 class="section" id="ch16-types">16.5 Types of RNA and Their Functions</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>RNA Type</th><th>Synthesized by</th><th>Size</th><th>Function</th><th>Key Facts</th></tr></thead>
+        <tbody>
+          <tr><td><strong>mRNA</strong></td><td>RNAP II</td><td>Variable</td><td>Protein-coding; template for translation</td><td>5'-cap; 3'-polyA tail; 5' UTR, ORF, 3' UTR; <5% of total cellular RNA</td></tr>
+          <tr><td><strong>tRNA</strong></td><td>RNAP III</td><td>~73–93 nt</td><td>Adaptor; carries amino acids to ribosome; anticodon recognizes codon</td><td>Cloverleaf (secondary) + L-shape (3D); 3'-CCA end (aminoacylation); ~10% of RNA</td></tr>
+          <tr><td><strong>rRNA</strong></td><td>RNAP I (large); RNAP III (5S)</td><td>18S, 28S, 5.8S, 5S</td><td>Structural and catalytic (ribozyme) component of ribosome</td><td>~80% of total cellular RNA; 23S rRNA (bacteria) is the peptidyl transferase; nucleolus = site of rRNA transcription/processing</td></tr>
+          <tr><td><strong>snRNA</strong></td><td>RNAP II (U1–U5); RNAP III (U6)</td><td>~100–200 nt</td><td>Splicing (spliceosome components)</td><td>Associated with Sm proteins (except U6); located in nuclear speckles</td></tr>
+          <tr><td><strong>snoRNA</strong></td><td>RNAP II (intronic)</td><td>~60–300 nt</td><td>Guide rRNA modifications: methylation (box C/D snoRNAs) and pseudouridylation (box H/ACA snoRNAs)</td><td>Located in nucleolus; also guide snRNA modifications</td></tr>
+          <tr><td><strong>miRNA</strong></td><td>RNAP II → Drosha (nuclear) → Dicer (cytoplasmic)</td><td>~22 nt mature</td><td>Post-transcriptional gene silencing; mRNA degradation or translational repression via RISC</td><td>Imperfect complementarity to 3'-UTR of target mRNA; ~2000+ miRNAs in humans; lin-4 and let-7 first discovered</td></tr>
+          <tr><td><strong>siRNA</strong></td><td>Exogenous dsRNA → Dicer</td><td>~21 nt duplex</td><td>RNA interference; perfect complementarity → mRNA cleavage by Ago2/RISC</td><td>Used as research tool; therapeutic applications (inclisiran)</td></tr>
+          <tr><td><strong>piRNA</strong></td><td>PIWI proteins</td><td>26–31 nt</td><td>Silence transposons in germline; protect genome integrity</td><td>Ping-pong amplification cycle; not Dicer-dependent</td></tr>
+          <tr><td><strong>lncRNA</strong></td><td>RNAP II</td><td>>200 nt</td><td>Diverse: chromatin remodeling, transcription regulation, splicing, imprinting</td><td>Xist: X-inactivation; H19: imprinting; NEAT1, MALAT1: nuclear organization</td></tr>
+          <tr><td><strong>Ribozymes</strong></td><td>RNAP</td><td>Variable</td><td>Catalytic RNA</td><td>Group I introns (Tetrahymena 26S rRNA): self-splicing; Group II introns: lariat mechanism (prototype for spliceosome); Ribonuclease P: cleaves pre-tRNA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">RNA Export from Nucleus</h3>
+    <ul class="content-list">
+      <li><strong>mRNA export:</strong> Requires EJC (Exon Junction Complex) deposition at exon-exon junctions during splicing; TREX complex (THO + Sub2 + Yra1) couples transcription to export; TAP-p15 (NXF1-NXT1) is the export receptor; Ran-GTP/GDP gradient drives directionality</li>
+      <li><strong>tRNA export:</strong> Exportin-t (CRM1-dependent also occurs)</li>
+      <li><strong>rRNA/ribosome subunit export:</strong> CRM1/Exportin1</li>
+      <li><strong>Nonsense-Mediated Decay (NMD):</strong> EJC downstream of premature stop codon → recruits UPF1/2/3 → mRNA degraded; quality control for aberrant splicing</li>
+    </ul>
+
+    <!-- RAPID REVISION CH16 -->
+    <div class="rapid-rev">
+      <h4>⚡ Rapid Revision — Chapter 16</h4>
+      <ul>
+        <li>RNAP I → pre-rRNA; RNAP II → pre-mRNA; RNAP III → tRNA, 5S, U6</li>
+        <li>α-Amanitin: inhibits RNAP II >> RNAP III; no effect on RNAP I</li>
+        <li>Rifampicin inhibits bacterial RNAP (β subunit); used in TB treatment</li>
+        <li>Prokaryotic promoter: −35 (TTGACA) + −10 (TATAAT); σ⁷⁰ for housekeeping</li>
+        <li>Eukaryotic: TATA box recognized by TBP (of TFIID); PIC assembly: D→A→B→(RNAP II-F)→E→H</li>
+        <li>CTD: Ser5-P for capping; Ser2-P for elongation (P-TEFb/CDK9)</li>
+        <li>Splicing: GT-AG rule; U1 at 5' SS; U2 at branch point A; lariat intermediate</li>
+        <li>5'-cap: m⁷G added in 5'→5' phosphodiester linkage; recognized by eIF4E</li>
+        <li>Poly(A): AAUAAA signal; CPSF recognizes; PAP adds ~200 A's</li>
+        <li>miRNA: ~22 nt; RISC complex; imperfect match → repression; perfect → cleavage</li>
+        <li>Xist lncRNA coats inactive X chromosome → X-inactivation</li>
+      </ul>
+    </div>
+
+    <!-- MCQ CH16 -->
+    <div class="mcq-section" id="ch16-mcq">
+      <h3>Practice MCQs — Chapter 16</h3>
+
+      <div class="mcq">
+        <div class="mcq-q">1. Which component of the eukaryotic basal transcription machinery directly recognizes the TATA box?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. TFIIA</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. TFIIB</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. TFIIH</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">D. TBP (subunit of TFIID)</div>
+        </div>
+        <div class="mcq-explanation">TBP (TATA-binding protein) is the subunit of TFIID that directly contacts and bends the TATA box DNA through a saddle-shaped β-sheet structure. TBP binding bends DNA ~90° and is required for assembly of the entire PIC (Pre-Initiation Complex) at RNAP II-transcribed genes.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">2. During pre-mRNA splicing, which snRNA base-pairs with the branch point sequence?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. U1 snRNA</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. U2 snRNA</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. U4 snRNA</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. U5 snRNA</div>
+        </div>
+        <div class="mcq-explanation">U2 snRNA base-pairs with the branch point sequence in an ATP-dependent reaction. This base-pairing bulges out the branch point adenosine, positioning its 2'-OH for the first transesterification reaction (nucleophilic attack on the 5' splice site). U1 recognizes the 5' splice site; U5 aligns exon ends.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">3. Which antibiotic specifically inhibits bacterial RNA polymerase by blocking the initiation of transcription?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">A. Rifampicin</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. α-Amanitin</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Actinomycin D</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Streptolydigin</div>
+        </div>
+        <div class="mcq-explanation">Rifampicin binds the β-subunit of bacterial RNAP and blocks the synthesis of transcripts longer than 2–3 nucleotides (blocks initiation/very early elongation). It is a first-line antibiotic for tuberculosis treatment. α-Amanitin inhibits eukaryotic RNAP II; Actinomycin D intercalates and blocks all RNAPs; Streptolydigin inhibits elongation.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">4. The 5' cap added to eukaryotic mRNA consists of:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. 5'-methyladenosine linked by 3'-5' bond</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. 7-methylguanosine linked by 5'-5' triphosphate bond</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Guanosine linked by 5'-3' phosphodiester bond</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. N6-methyladenosine at the 5' end</div>
+        </div>
+        <div class="mcq-explanation">The 5' cap is m⁷G (7-methylguanosine) joined to the transcript via an unusual 5'-5' triphosphate linkage. This inverted cap structure is unique — all other nucleotide linkages in RNA are 3'-5'. The cap is recognized by eIF4E during translation initiation and by the cap-binding complex (CBC) in the nucleus for mRNA processing and export.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">5. In Rho-independent termination of transcription in bacteria, what causes RNA polymerase to dissociate?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Rho protein binds RNA and unwinds the DNA-RNA hybrid</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. GC-rich stem-loop followed by a run of U residues in the nascent RNA</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. NusA protein binds RNAP and causes conformational change</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Phosphorylation of the σ factor triggers RNAP release</div>
+        </div>
+        <div class="mcq-explanation">In Rho-independent (intrinsic) termination: (1) a GC-rich inverted repeat in the nascent RNA forms a stable stem-loop structure, causing RNAP to pause; (2) this is followed by 7–8 U residues at the 3' end of the RNA. The U-A base pairs (RNA-DNA hybrid) are particularly weak, and the thermodynamic destabilization from the hairpin + weak U-A pairs causes RNA and RNAP to dissociate.</div>
+      </div>
+    </div>
+  </div>
+  <!-- END CHAPTER 16 -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 17: TRANSLATION & PROTEIN SYNTHESIS           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="chapter ch-17" id="ch17">
+
+    <div class="ch-header">
+      <div class="ch-badge">Chapter 17</div>
+      <h1>Translation &amp; Protein Synthesis</h1>
+      <p class="ch-subtitle">The molecular mechanism by which the ribosome decodes mRNA information into polypeptide chains, post-translational modifications, and protein trafficking.</p>
+      <div class="ch-meta">
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>Part A: General Biotechnology — Section 4c</span>
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>~8–10 questions expected</span>
+      </div>
+    </div>
+
+    <div class="objectives" id="ch17-overview">
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Describe ribosome structure (subunits, sites, rRNA) in prokaryotes and eukaryotes</li>
+        <li>Explain the genetic code: degeneracy, wobble, universality, exceptions</li>
+        <li>Describe aminoacylation of tRNA and proofreading by aaRS</li>
+        <li>Explain all steps of translation: initiation, elongation, termination with all factors</li>
+        <li>Describe translational regulation (global and mRNA-specific)</li>
+        <li>List post-translational modifications with biological significance</li>
+        <li>Describe protein trafficking: signal sequences, SRP, translocon</li>
+        <li>List translation inhibitors with mechanisms and clinical uses</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch17-components">17.1 Components of Translation</h2>
+
+    <h3 class="subsection">Ribosome Structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Prokaryotic (70S)</th><th>Eukaryotic (80S)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Small subunit</strong></td><td>30S: 16S rRNA + 21 proteins</td><td>40S: 18S rRNA + ~33 proteins</td></tr>
+          <tr><td><strong>Large subunit</strong></td><td>50S: 23S + 5S rRNA + 31 proteins</td><td>60S: 28S + 5.8S + 5S rRNA + ~49 proteins</td></tr>
+          <tr><td><strong>Total</strong></td><td>70S ≈ 2.5 MDa</td><td>80S ≈ 4.3 MDa</td></tr>
+          <tr><td><strong>A site</strong></td><td colspan="2">Aminoacyl (acceptor) site — incoming aa-tRNA</td></tr>
+          <tr><td><strong>P site</strong></td><td colspan="2">Peptidyl site — growing polypeptide chain attached to tRNA</td></tr>
+          <tr><td><strong>E site</strong></td><td colspan="2">Exit site — deacylated tRNA leaves</td></tr>
+          <tr><td><strong>Peptidyl transferase center</strong></td><td>23S rRNA (catalytic)</td><td>28S rRNA (catalytic)</td></tr>
+          <tr><td><strong>Decoding center</strong></td><td>16S rRNA (small subunit)</td><td>18S rRNA (small subunit)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <h4>Key: Ribosome is a Ribozyme</h4>
+      <ul>
+        <li>Peptide bond formation (peptidyl transferase activity) is catalyzed by the <strong>23S/28S rRNA</strong> — proteins are too far from the active site to be catalytic</li>
+        <li>This is proven by crystal structures showing no protein residues within 18 Å of the peptide bond</li>
+        <li>Ribosomal proteins play structural and regulatory roles</li>
+      </ul>
+    </div>
+
+    <h3 class="subsection">tRNA Structure and Aminoacylation</h3>
+    <ul class="content-list">
+      <li><strong>tRNA structure:</strong> Cloverleaf secondary structure with 4 stems (acceptor, D-loop, anticodon, TΨC); L-shaped 3D structure; ~73–93 nt</li>
+      <li><strong>Key features:</strong> Anticodon loop (positions 34–36); D-loop (dihydrouridine); TΨC loop (T = ribothymidine, Ψ = pseudouridine); variable loop; 3'-CCA terminus (universal)</li>
+      <li><strong>Aminoacyl-tRNA Synthetases (aaRS):</strong> 20 enzymes (one per amino acid); two-step reaction:</li>
+    </ul>
+    <div class="formula">
+Amino acid + ATP → aminoacyl-AMP + PPi  (activation; adenylation)<br/>
+aminoacyl-AMP + tRNA → aminoacyl-tRNA + AMP  (charging; transfer to 3'-OH or 2'-OH)
+    </div>
+    <ul class="content-list">
+      <li><strong>Class I aaRS:</strong> charge 2'-OH of tRNA; Rossmann fold; monomer; includes CysRS, MetRS, TyrRS</li>
+      <li><strong>Class II aaRS:</strong> charge 3'-OH of tRNA; antiparallel β-sheet fold; dimer; includes AlaRS, GlyRS, SerRS</li>
+      <li><strong>Editing/proofreading by aaRS:</strong> Pre-transfer editing (amino acid-AMP hydrolyzed) and post-transfer editing (aminoacyl-tRNA hydrolyzed at editing domain); ensures ~1 error per 10,000 amino acids incorporated</li>
+      <li>Identity elements: specific bases in acceptor stem and anticodon loop recognized by cognate aaRS</li>
+    </ul>
+
+    <h2 class="section" id="ch17-code">17.2 The Genetic Code</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Property</th><th>Description</th><th>Exception/Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Triplet</strong></td><td>3 nucleotides = 1 codon; 4³ = 64 codons; 61 sense + 3 stop</td><td>—</td></tr>
+          <tr><td><strong>Non-overlapping</strong></td><td>Each nucleotide read in only one codon</td><td>Some viral genomes use overlapping reading frames</td></tr>
+          <tr><td><strong>Commaless</strong></td><td>No punctuation between codons; reading frame set at AUG start</td><td>—</td></tr>
+          <tr><td><strong>Degenerate (Redundant)</strong></td><td>Multiple codons for one amino acid (up to 6 for Leu, Ser, Arg)</td><td>Met and Trp have only one codon each</td></tr>
+          <tr><td><strong>Unambiguous</strong></td><td>Each codon specifies only one amino acid</td><td>—</td></tr>
+          <tr><td><strong>Universal</strong></td><td>Same codons encode same AAs across all life</td><td>Exceptions: mitochondrial code (UGA = Trp in vertebrate mitochondria; AUA = Met); Mycoplasma (UGA = Trp); Ciliate Paramecium (UAA, UAG = Gln)</td></tr>
+          <tr><td><strong>Start codon</strong></td><td>AUG (Met in eukaryotes; fMet in prokaryotes)</td><td>Rare: CUG (Leu→Met in mammals under stress); GUG in bacteria</td></tr>
+          <tr><td><strong>Stop codons</strong></td><td>UAA ("ochre"), UAG ("amber"), UGA ("opal/umber")</td><td>UGA can encode selenocysteine (21st AA) with SECIS element; UAG can encode pyrrolysine (22nd AA)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Wobble Hypothesis (Crick, 1966)</h3>
+    <ul class="content-list">
+      <li>Position 3 of the codon (3' end) is less stringent in base pairing — "wobble position"</li>
+      <li>Position 34 of the anticodon (5' end of anticodon) can pair with multiple bases at codon position 3</li>
+      <li><strong>Wobble pairing rules:</strong></li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Anticodon position 34</th><th>Can pair with codon position 3</th></tr></thead>
+        <tbody>
+          <tr><td>G</td><td>C or U</td></tr>
+          <tr><td>C</td><td>G only</td></tr>
+          <tr><td>A</td><td>U only (rare)</td></tr>
+          <tr><td>U</td><td>A or G</td></tr>
+          <tr><td>Inosine (I)</td><td>U, C, or A (decoded 3 codons)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Inosine at anticodon position 34 (from deamination of adenosine by ADAT enzyme) allows one tRNA to decode 3 synonymous codons → reduces number of tRNA genes needed.</p>
+
+    <h2 class="section" id="ch17-mechanism">17.3 Mechanism of Translation</h2>
+
+    <h3 class="subsection">Prokaryotic Translation — Initiation</h3>
+    <div class="pathway">
+<strong>1. Small subunit (30S) activated by IF3 (prevents premature 50S joining)</strong><br/>
+<span class="arrow">  ↓</span><br/>
+<strong>Shine-Dalgarno sequence</strong> (AGGAGG) on mRNA base-pairs with 3' end of 16S rRNA (anti-SD: CCUCC)<br/>
+Position: ~5–10 nt upstream of AUG start codon<br/>
+<span class="arrow">  ↓</span><br/>
+IF2 (G-protein) brings fMet-tRNAᶠᴹᵉᵗ to P site of 30S-mRNA complex → 30S initiation complex<br/>
+<span class="arrow">  ↓</span><br/>
+IF1 (A site blocker) + IF3 released; 50S subunit joins; IF2-GTP hydrolyzed → IF2 released<br/>
+<span class="arrow">  ↓</span><br/>
+70S initiation complex: fMet-tRNAᶠᴹᵉᵗ in P site; A site empty; E site empty
+    </div>
+
+    <h3 class="subsection">Prokaryotic Translation — Elongation Cycle</h3>
+    <div class="pathway">
+<strong>A site filling (EF-Tu·GTP·aa-tRNA ternary complex):</strong><br/>
+EF-Tu-GTP binds aminoacyl-tRNA → ternary complex enters A site<br/>
+<span class="arrow">  ↓</span><br/>
+Codon-anticodon recognition → triggers GTPase activation of EF-Tu → GTP hydrolyzed<br/>
+EF-Tu-GDP released; tRNA accommodated into A site fully<br/>
+EF-Ts recycles EF-Tu-GDP → EF-Tu-GTP<br/><br/>
+
+<strong>Peptide bond formation (Peptidyl Transferase):</strong><br/>
+23S rRNA catalyzes: N-formylmethionyl (at P-tRNA) attacks amino group of A-site amino acid<br/>
+→ Peptide bond formed; deacylated tRNA in P site; peptidyl-tRNA in A site<br/><br/>
+
+<strong>Translocation (EF-G·GTP):</strong><br/>
+EF-G-GTP binds A site → GTP hydrolysis → conformational change<br/>
+→ Ribosome translocates 3 nt in 5'→3' direction<br/>
+→ Deacylated tRNA moves P→E; peptidyl-tRNA moves A→P; A site vacant; E site tRNA released<br/>
+Continues until stop codon
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Factor</th><th>Prokaryote</th><th>Eukaryote Equivalent</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>Initiation factors</td><td>IF1, IF2 (G), IF3</td><td>eIF1, eIF1A, eIF2-GTP (TC), eIF3, eIF4A/B/E/G, eIF5, eIF5B</td><td>Ribosome assembly, mRNA recruitment, fMet-tRNAᶠ placement</td></tr>
+          <tr><td>EF-Tu equivalent</td><td>EF-Tu (GTPase)</td><td>eEF1A</td><td>Delivers aa-tRNA to A site</td></tr>
+          <tr><td>EF-Ts equivalent</td><td>EF-Ts (GEF)</td><td>eEF1B</td><td>Recycles EF-Tu·GDP → EF-Tu·GTP</td></tr>
+          <tr><td>EF-G equivalent</td><td>EF-G (GTPase)</td><td>eEF2</td><td>Catalyzes translocation</td></tr>
+          <tr><td>Release factors</td><td>RF1 (UAA/UAG), RF2 (UAA/UGA), RF3 (GTPase)</td><td>eRF1 (universal), eRF3 (GTPase)</td><td>Stop codon recognition; peptidyl-tRNA hydrolysis</td></tr>
+          <tr><td>Ribosome recycling</td><td>RRF + EF-G</td><td>ABCE1 (ATP-dependent)</td><td>Disassembly after termination</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Eukaryotic Translation Initiation — Cap-Dependent</h3>
+    <div class="pathway">
+eIF2-GTP + Met-tRNAᵢᴹᵉᵗ → Ternary Complex (TC)<br/>
+<span class="arrow">  ↓</span><br/>
+TC + eIF3 + eIF1 + eIF1A + 40S → 43S Pre-Initiation Complex (PIC)<br/>
+<span class="arrow">  ↓</span><br/>
+eIF4E binds 5'-cap; eIF4G (scaffold) bridges eIF4E + eIF4A (helicase) + PABP (poly A) → eIF4F complex<br/>
+<span class="arrow">  ↓</span><br/>
+43S PIC recruited to 5'-cap; scans 5'→3' unwinding secondary structures (eIF4A helicase)<br/>
+<span class="arrow">  ↓</span><br/>
+Kozak sequence recognition: <strong>(A/G)CCAUGG</strong> — AUG in optimal context → initiation<br/>
+<span class="arrow">  ↓</span><br/>
+eIF2-GTP hydrolyzed (eIF5 acts as GAP); eIF2-GDP recycled by eIF2B (GEF)<br/>
+<span class="arrow">  ↓</span><br/>
+60S subunit joins (eIF5B-GTP mediates); 80S IC assembled; elongation begins
+    </div>
+
+    <div class="high-yield">
+      <h4>⚡ High Yield: eIF2 Phosphorylation</h4>
+      <ul>
+        <li>eIF2α phosphorylation (by HRI, PKR, PERK, GCN2 kinases) prevents eIF2B from recycling GDP→GTP</li>
+        <li>→ Global translation inhibition (integrated stress response, ISR)</li>
+        <li>Paradoxically, some mRNAs (ATF4, ATF5) are <strong>activated</strong> under eIF2α-P due to upstream ORFs</li>
+        <li>PKR: activated by dsRNA (viral infection); HRI: heme deprivation; PERK: ER stress; GCN2: amino acid starvation</li>
+      </ul>
+    </div>
+
+    <h3 class="subsection">Termination</h3>
+    <ul class="content-list">
+      <li>Stop codon (UAA, UAG, UGA) enters A site → no tRNA can decode it</li>
+      <li>RF1 (prokaryote: UAA/UAG) or RF2 (UAA/UGA) binds; eRF1 (eukaryote: all three) recognizes all stop codons</li>
+      <li>Peptidyl transferase center activated by RF to act as hydrolase → water attacks ester bond → polypeptide released</li>
+      <li>RF3/eRF3 (GTPase): stimulates dissociation of RF1/RF2 from ribosome</li>
+      <li>Ribosome recycling: RRF + EF-G (prokaryotes) or ABCE1 (eukaryotes) split 70S/80S</li>
+    </ul>
+
+    <h2 class="section" id="ch17-regulation">17.4 Regulation of Translation</h2>
+
+    <h3 class="subsection">Global Regulation</h3>
+    <ul class="content-list">
+      <li><strong>eIF2α phosphorylation:</strong> Inhibits global cap-dependent translation (ISR; see above)</li>
+      <li><strong>mTORC1 (mTOR Complex 1):</strong> Active mTOR phosphorylates 4E-BPs (eIF4E-binding proteins) → releases eIF4E → promotes cap-dependent translation; also phosphorylates S6K1 → phosphorylates S6 ribosomal protein and eIF4B → promotes translation of TOP mRNAs (5'-terminal oligopyrimidine tract mRNAs = ribosomal proteins, translation factors)</li>
+    </ul>
+
+    <h3 class="subsection">mRNA-Specific Regulation</h3>
+    <ul class="content-list">
+      <li><strong>Iron Response Elements (IRE) — Ferritin:</strong> When iron is low, IRP1/2 binds IRE hairpin in 5'-UTR of ferritin mRNA → blocks 43S scanning → inhibits translation. When iron is high, IRP inactivated → ferritin translated.</li>
+      <li><strong>Heme-regulated eIF2α kinase (HRI):</strong> Activated in absence of heme → phosphorylates eIF2α → inhibits globin translation</li>
+      <li><strong>miRNA-RISC:</strong> miRNA loads into RISC; Ago2 binds 3'-UTR → inhibits cap-dependent translation and/or causes mRNA deadenylation and decay</li>
+      <li><strong>Ribosome switches / riboswitches:</strong> In bacteria, 5'-UTR secondary structures bind metabolites (vitamin B12, SAM, flavin mononucleotide) → conform to change ribosome access</li>
+      <li><strong>Internal Ribosome Entry Sites (IRES):</strong> RNA structures in 5'-UTR that recruit ribosomes directly, bypassing cap (e.g., poliovirus, HCV, EMCV, cricket paralysis virus). Classified as Type I–IV based on structure and factor requirements.</li>
+    </ul>
+
+    <h2 class="section" id="ch17-ptm">17.5 Post-Translational Modifications</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modification</th><th>Residue Modified</th><th>Enzyme</th><th>Significance</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Phosphorylation</strong></td><td>Ser, Thr, Tyr (sometimes His)</td><td>Protein kinases; reversed by phosphatases</td><td>Signal transduction; regulates enzyme activity, protein-protein interactions</td></tr>
+          <tr><td><strong>Glycosylation</strong></td><td>N-linked: Asn in N-X-S/T context; O-linked: Ser/Thr</td><td>OST (oligosaccharyltransferase, ER) for N-linked; O-GnT in Golgi</td><td>Protein folding, stability, cell recognition, receptor binding</td></tr>
+          <tr><td><strong>Ubiquitination</strong></td><td>Lys (isopeptide bond)</td><td>E1 (activating) → E2 (conjugating) → E3 (ligase) cascade; deubiquitinases (DUBs) remove</td><td>K48-linked polyUb → proteasomal degradation; K63-linked → DNA repair, signaling; monoUb → histones, endocytosis</td></tr>
+          <tr><td><strong>Acetylation</strong></td><td>N-terminal α-amine; Lys-ε-amine</td><td>HATs (histone acetyltransferases); HDACs remove</td><td>Chromatin regulation; protein stability (N-terminal); inhibits ubiquitination of Lys</td></tr>
+          <tr><td><strong>Methylation</strong></td><td>Lys, Arg; also Asn, Gln, His</td><td>HMTs (histone methyltransferases); KDMs remove from Lys</td><td>Histone code; transcription activation (H3K4me3) or repression (H3K27me3)</td></tr>
+          <tr><td><strong>SUMOylation</strong></td><td>Lys (consensus ψKxE)</td><td>SAE1/SAE2 (E1); Ubc9 (E2); SUMO ligases (E3)</td><td>Nuclear function, transcription repression, DNA repair; SUMO-1/2/3</td></tr>
+          <tr><td><strong>Hydroxylation</strong></td><td>Pro, Lys (HIF-1α Pro564)</td><td>Prolyl hydroxylases (PHDs); require O₂ and Fe²⁺</td><td>Collagen stability; HIF-1α degradation under normoxia (PHD → VHL → ubiquitination)</td></tr>
+          <tr><td><strong>Lipidation</strong></td><td>Myristoylation (Gly); Palmitoylation (Cys); Prenylation (Cys-CaaX box)</td><td>NMTs; PATs; FTase/GGTase</td><td>Membrane anchoring; trafficking; Ras proteins are prenylated</td></tr>
+          <tr><td><strong>Disulfide bond</strong></td><td>Cys-Cys</td><td>PDI (protein disulfide isomerase, ER); Ero1 reoxidizes PDI</td><td>Protein stability; secreted and membrane proteins; intra- or intermolecular</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Protein Trafficking and Targeting</h3>
+    <ul class="content-list">
+      <li><strong>Signal peptide (ER targeting):</strong> N-terminal hydrophobic signal (~16–30 AA); recognized by SRP (Signal Recognition Particle, 7SL RNA + 6 proteins) → SRP-ribosome complex docks at ER via SRP receptor → translocon (Sec61 complex) → cotranslational translocation into ER lumen; signal peptide cleaved by signal peptidase</li>
+      <li><strong>Nuclear localization signal (NLS):</strong> Basic amino acid clusters (e.g., KKKRKV of SV40 T antigen); recognized by importin-α/β → nuclear pore complex; Ran-GTP gradient drives export of importin-β</li>
+      <li><strong>Nuclear export signal (NES):</strong> Leucine-rich hydrophobic sequence; recognized by CRM1 (Exportin 1)</li>
+      <li><strong>Mitochondrial targeting sequence (MTS):</strong> N-terminal amphipathic helix with positive charges; translocase of outer membrane (TOM complex) → TIM23 → matrix; cleaved by MPP (Mitochondrial Processing Peptidase)</li>
+      <li><strong>Peroxisomal targeting:</strong> PTS1 (SKL at C-terminus); PTS2 (N-terminal); receptors Pex5p/Pex7p</li>
+      <li><strong>GPI anchor:</strong> C-terminal signal directs GPI (glycosylphosphatidylinositol) attachment in ER; GPI-anchored proteins go to plasma membrane outer leaflet; released by PI-PLC</li>
+    </ul>
+
+    <h2 class="section" id="ch17-inhibitors">17.6 Translation Inhibitors</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Inhibitor</th><th>Target</th><th>Mechanism</th><th>Clinical/Research Use</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Puromycin</strong></td><td>Prokaryotic + Eukaryotic</td><td>Structural analog of aa-tRNA 3' end; enters A site; peptidyl transfer → peptidyl-puromycin released (premature termination)</td><td>Research tool; selection in transfection</td></tr>
+          <tr><td><strong>Cycloheximide</strong></td><td>Eukaryotic 80S (60S)</td><td>Inhibits translocation (EF-2/eEF2); blocks peptidyl-tRNA from moving P→E</td><td>Research tool (NOT clinical — too toxic)</td></tr>
+          <tr><td><strong>Chloramphenicol</strong></td><td>Prokaryotic 70S (50S)</td><td>Binds 23S rRNA at peptidyl transferase center; blocks peptide bond formation</td><td>Broad-spectrum antibiotic; meningitis; aplastic anemia risk; also inhibits mitochondrial ribosomes</td></tr>
+          <tr><td><strong>Linezolid</strong></td><td>Prokaryotic 70S (30S+50S junction)</td><td>Inhibits initiation complex formation; prevents fMet-tRNA binding</td><td>VRE (Vancomycin-resistant Enterococcus); MRSA</td></tr>
+          <tr><td><strong>Aminoglycosides</strong></td><td>Prokaryotic 30S</td><td>Binds 16S rRNA (A1492/A1493); causes misreading of codons; also inhibits translocation</td><td>Streptomycin (TB, first antibiotic); Gentamicin, Neomycin, Kanamycin; nephrotoxic + ototoxic</td></tr>
+          <tr><td><strong>Tetracyclines</strong></td><td>Prokaryotic 30S</td><td>Blocks aa-tRNA binding to A site by chelating Mg²⁺; binds 16S rRNA</td><td>Broad spectrum; tetracycline, doxycycline; bacteriostatic</td></tr>
+          <tr><td><strong>Erythromycin (Macrolides)</strong></td><td>Prokaryotic 50S</td><td>Binds 23S rRNA exit tunnel; blocks translocation; nascent peptide cannot exit</td><td>Atypical pneumonia; whooping cough; clarithromycin, azithromycin</td></tr>
+          <tr><td><strong>Fusidic acid</strong></td><td>Prokaryotic EF-G</td><td>Stabilizes EF-G-GDP on ribosome after GTP hydrolysis; prevents EF-G dissociation → blocks translocation</td><td>Staphylococcal skin infections</td></tr>
+          <tr><td><strong>Diptheria toxin</strong></td><td>Eukaryotic EF-2/eEF2</td><td>ADP-ribosylates diphthamide residue of eEF2 → inactivates eEF2 → blocks translocation</td><td>Pathogenesis of diphtheria; research tool</td></tr>
+          <tr><td><strong>Ricin</strong></td><td>Eukaryotic 28S rRNA</td><td>N-glycosidase removes specific adenine (A4324) from 28S rRNA → irreversibly inactivates ribosome</td><td>Bioweapon; immunotoxin research (ricin A-chain)</td></tr>
+          <tr><td><strong>Shiga toxin / Verotoxin</strong></td><td>Eukaryotic 28S rRNA</td><td>Same as ricin (N-glycosidase); structural homolog</td><td>E. coli O157:H7 pathogenesis; HUS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mnemonic">
+      <h4>🧠 Mnemonic: Prokaryotic Antibiotic Targets</h4>
+      <p class="mnemonic-text">"Buy AT (for) CELL"</p>
+      <p style="margin-top:8px"><strong>B</strong>uy = 30S → <strong>A</strong>minoglycosides + <strong>T</strong>etracycline<br/>
+      <strong>AT</strong> = 50S → <strong>C</strong>hloramphenicol + <strong>E</strong>rythromycin + <strong>L</strong>incosamides + <strong>L</strong>inezolid</p>
+    </div>
+
+    <!-- RAPID REVISION CH17 -->
+    <div class="rapid-rev">
+      <h4>⚡ Rapid Revision — Chapter 17</h4>
+      <ul>
+        <li>Ribosome: 70S (prokaryote) = 30S + 50S; 80S (eukaryote) = 40S + 60S</li>
+        <li>Peptidyl transferase: catalyzed by 23S/28S rRNA (ribosome is a ribozyme)</li>
+        <li>A site = incoming aa-tRNA; P site = growing chain; E site = exit</li>
+        <li>Genetic code: 61 sense + 3 stop (UAA, UAG, UGA) codons; 64 total</li>
+        <li>Wobble: anticodon position 34 can pair with multiple codons; Inosine decodes 3 codons</li>
+        <li>Prokaryotic initiation: Shine-Dalgarno sequence; fMet; IF1/2/3</li>
+        <li>Eukaryotic initiation: cap → eIF4F → 43S PIC scanning → Kozak → 60S joining</li>
+        <li>eIF2α phosphorylation: global inhibition; 4 kinases: HRI, PKR, PERK, GCN2</li>
+        <li>Chloramphenicol = 50S peptidyl transferase; Aminoglycosides = 30S misreading</li>
+        <li>Diptheria toxin ADP-ribosylates eEF2 → blocks translocation in eukaryotes</li>
+        <li>Signal peptide → SRP → SRP receptor → Sec61 translocon → ER lumen</li>
+      </ul>
+    </div>
+
+    <!-- MCQ CH17 -->
+    <div class="mcq-section" id="ch17-mcq">
+      <h3>Practice MCQs — Chapter 17</h3>
+
+      <div class="mcq">
+        <div class="mcq-q">1. Inosine at position 34 of the anticodon (wobble position) can recognize which of the following sets of bases at codon position 3?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. U and C only</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. A and G only</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">C. U, C, and A</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. G, C, and A</div>
+        </div>
+        <div class="mcq-explanation">Inosine (I) at the wobble position (anticodon position 34) can base-pair with U, C, or A at codon position 3. This is the broadest wobble pairing allowed. This property allows a single tRNA with I at position 34 to decode three different codons, reducing the total number of tRNAs needed. ADAT (adenosine deaminase acting on tRNA) converts A34 to I34.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">2. Which translation factor delivers aminoacyl-tRNA to the A site of the ribosome?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. EF-G (eEF2)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. EF-Tu (eEF1A)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. EF-Ts (eEF1B)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. IF2 (eIF5B)</div>
+        </div>
+        <div class="mcq-explanation">EF-Tu (eEF1A in eukaryotes) forms a ternary complex with GTP and aminoacyl-tRNA. This complex enters the A site, and after correct codon-anticodon pairing, GTP is hydrolyzed, EF-Tu-GDP is released, and the tRNA is fully accommodated into the A site. EF-G/eEF2 catalyzes translocation; EF-Ts/eEF1B is the guanine nucleotide exchange factor for EF-Tu.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">3. Diphtheria toxin kills eukaryotic cells by:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Cleaving 28S rRNA by N-glycosidase activity</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. Phosphorylating eIF2α to block translation initiation</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">C. ADP-ribosylating eEF2 at the diphthamide residue</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Binding 23S rRNA and blocking the peptide exit tunnel</div>
+        </div>
+        <div class="mcq-explanation">Diphtheria toxin (fragment A domain) is an ADP-ribosyltransferase that modifies a unique, post-translationally modified histidine residue called "diphthamide" on eEF2. ADP-ribosylation of diphthamide permanently inactivates eEF2, blocking translocation and halting all eukaryotic protein synthesis. Ricin (not diphtheria toxin) cleaves 28S rRNA.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">4. In prokaryotic translation initiation, what is the function of the Shine-Dalgarno sequence?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. It is recognized by IF2 to facilitate fMet-tRNA binding</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. It base-pairs with the 3' end of 16S rRNA to position the AUG start codon at the P site</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. It forms a stem-loop structure that recruits the 50S subunit</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. It encodes the formylmethionine sequence at the N-terminus</div>
+        </div>
+        <div class="mcq-explanation">The Shine-Dalgarno (SD) sequence (consensus: AGGAGG) on prokaryotic mRNA base-pairs with the complementary anti-SD sequence (CCUCC) at the 3' end of 16S rRNA of the 30S subunit. This alignment positions the AUG start codon optimally (~5–10 nt downstream of SD) at the P site for initiation. Absence of SD or the gap being wrong leads to poor translation initiation.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">5. Which of the following antibiotics causes misreading of the genetic code by binding to the 30S ribosomal subunit?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Erythromycin</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. Chloramphenicol</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">C. Streptomycin (Aminoglycosides)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Fusidic acid</div>
+        </div>
+        <div class="mcq-explanation">Aminoglycosides (including streptomycin) bind to the 16S rRNA in the 30S subunit, specifically to the A-site decoding center (helix 44). This causes A1492/A1493 to flip out and adopt a conformation similar to that seen with correct codon-anticodon pairing — even with incorrect tRNA. Result: near-cognate tRNAs are accepted → misreading and incorporation of wrong amino acids → non-functional proteins.</div>
+      </div>
+    </div>
+  </div>
+  <!-- END CHAPTER 17 -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 18: GENE EXPRESSION REGULATION                 -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="chapter ch-18" id="ch18">
+
+    <div class="ch-header">
+      <div class="ch-badge">Chapter 18</div>
+      <h1>Control of Gene Expression</h1>
+      <p class="ch-subtitle">Transcriptional and post-transcriptional regulation in viruses, prokaryotes, and eukaryotes; chromatin remodeling; epigenetic regulation; and gene silencing.</p>
+      <div class="ch-meta">
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>Part A: General Biotechnology — Section 4d</span>
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>~8–10 questions expected</span>
+      </div>
+    </div>
+
+    <div class="objectives" id="ch18-overview">
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Explain the lac operon and trp operon including attenuation</li>
+        <li>Describe phage λ regulatory switch between lytic and lysogenic cycles</li>
+        <li>Explain eukaryotic transcription factors: activators, repressors, coactivators, DNA-binding domains</li>
+        <li>Describe all levels of chromatin regulation: histone modifications, histone code, chromatin remodeling complexes</li>
+        <li>Explain DNA methylation and its role in epigenetic regulation</li>
+        <li>Describe gene silencing: RNAi, PTGS, TGS, X-inactivation, genomic imprinting</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch18-prokaryotic">18.1 Prokaryotic Gene Regulation</h2>
+
+    <h3 class="subsection">The Lac Operon — Negative and Positive Control</h3>
+
+    <div class="pathway">
+<strong>Components:</strong><br/>
+lacI gene → Lac repressor (tetramer) → binds operator O1 (also O2, O3 pseudo-operators → forms DNA loop)<br/>
+Operator O1: 21 bp palindrome centered at +11<br/>
+Promoter: contains −10/−35 and CRP binding site upstream<br/>
+Structural genes: lacZ (β-galactosidase), lacY (permease), lacA (transacetylase)<br/><br/>
+
+<strong>Negative Control (repressor):</strong><br/>
+- No lactose: Repressor bound to O → transcription blocked<br/>
+- Lactose present: Allolactose (isomer, formed by β-galactosidase) binds repressor → allosteric change → repressor releases operator → transcription possible<br/>
+- IPTG (isopropyl-β-D-thiogalactopyranoside): gratuitous inducer; not metabolized<br/><br/>
+
+<strong>Positive Control (CRP/CAP):</strong><br/>
+- Low glucose: high cAMP → cAMP + CAP (Catabolite Activator Protein = CRP) → CAP-cAMP binds CRP site (~−60) → recruits RNAP α-CTD → activates transcription ~50×<br/>
+- High glucose: adenylate cyclase inhibited → low cAMP → CAP inactive → transcription reduced<br/>
+- Catabolite repression: glucose preferred over lactose even if lactose present<br/><br/>
+
+<strong>States of lac operon:</strong><br/>
+No glucose + Lactose present → MAX transcription (CAP active + repressor off)<br/>
+No glucose + No lactose → LOW (CAP active + repressor on)<br/>
+Glucose + Lactose → LOW (CAP inactive + repressor off)<br/>
+Glucose + No lactose → NO TRANSCRIPTION (CAP inactive + repressor on)
+    </div>
+
+    <h3 class="subsection">The Trp Operon — Repression and Attenuation</h3>
+    <ul class="content-list">
+      <li><strong>Trp operon:</strong> trpE, trpD, trpC, trpB, trpA genes encode tryptophan biosynthesis enzymes</li>
+      <li><strong>Repressor control:</strong> TrpR is aporepressor; binds Trp (corepressor) → trpR-Trp complex = active repressor → binds trp operator → blocks transcription</li>
+      <li><strong>Attenuation (transcription-translation coupling — unique to bacteria):</strong></li>
+    </ul>
+    <div class="pathway">
+Leader sequence (trpL) encoded upstream: 140 nt RNA with 4 regions (1,2,3,4)<br/>
+Region 1: has two Trp codons (UGG)<br/>
+Ribosome translating leader peptide:<br/><br/>
+
+<strong>High Trp (charged tRNA-Trp abundant):</strong><br/>
+Ribosome translates through Trp codons without pausing → covers region 2<br/>
+→ Regions 3+4 form terminator hairpin (stem-loop) → RNAP terminates in leader<br/>
+→ Transcription of structural genes ABORTED<br/><br/>
+
+<strong>Low Trp (uncharged tRNA-Trp):</strong><br/>
+Ribosome stalls at Trp codons (region 1) → region 2 remains free<br/>
+→ Regions 2+3 form antiterminator hairpin → regions 3+4 cannot form terminator<br/>
+→ RNAP reads through → full-length trp mRNA synthesized<br/><br/>
+
+<strong>No ribosome (antibiotics):</strong><br/>
+Regions 1+2 hairpin forms (prevents any other structures); basal readthrough
+    </div>
+
+    <h3 class="subsection">Phage λ Regulatory Switch</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Component</th><th>Lytic Pathway</th><th>Lysogenic Pathway</th></tr></thead>
+        <tbody>
+          <tr><td><strong>cI repressor (λ repressor)</strong></td><td>Not synthesized; CI absent → lytic genes expressed</td><td>Active; binds OR1 and OR2 (cooperatively); represses lytic genes (cro, N); activates its own promoter (PRM) from OR3</td></tr>
+          <tr><td><strong>Cro protein</strong></td><td>Binds OR3 first → represses PRM → prevents CI synthesis → lytic gene expression continues</td><td>Not made (CI represses it)</td></tr>
+          <tr><td><strong>CII/CIII</strong></td><td>Rapidly degraded by HflA protease (favors in rich media)</td><td>CII accumulates (poor media/SOS absent) → activates PI promoter → CI synthesized → lysogeny established</td></tr>
+          <tr><td><strong>N protein</strong></td><td>Antiterminator for early genes; binds nut sites on RNA + Nus factors → read-through</td><td>Not expressed (CI represses N)</td></tr>
+          <tr><td><strong>Q protein</strong></td><td>Antiterminator for late genes; allows lysis genes</td><td>Not expressed</td></tr>
+          <tr><td><strong>SOS response</strong></td><td>RecA cleaves CI repressor → induction → switch to lytic cycle</td><td>UV damage → RecA activation → CI cleavage → phage induced</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section" id="ch18-eukaryotic">18.2 Eukaryotic Gene Regulation</h2>
+
+    <h3 class="subsection">Transcription Factor Families</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>TF Family</th><th>DNA-Binding Domain</th><th>Examples</th><th>Key Features</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Zinc finger (C2H2)</strong></td><td>Cys₂His₂ coordinates Zn; finger inserts into major groove</td><td>Sp1, TFIIIA, Wilms' tumor (WT1), Krüppel</td><td>Tandem repeats; each finger contacts 3 bp; most common TF domain in human genome</td></tr>
+          <tr><td><strong>Zinc finger (C4)</strong></td><td>Cys₄ coordinates Zn; two Zn fingers = zinc finger dimer</td><td>Nuclear receptors (GR, ER, RAR, RXR)</td><td>Hormone-responsive; C-terminal LBD; P-box specifies half-site; D-box for dimerization</td></tr>
+          <tr><td><strong>Helix-turn-helix (HTH)</strong></td><td>Recognition helix fits in major groove; most basic TF motif</td><td>Homeodomain proteins, λ repressor, Cro, CAP</td><td>Homeodomain: 60 AA; helix 3 = recognition helix; Antp, Bicoid, Hox proteins</td></tr>
+          <tr><td><strong>bZIP (basic leucine zipper)</strong></td><td>Basic region in major groove; leucine zipper for dimerization</td><td>AP-1 (Fos-Jun), CREB, C/EBP, ATF4, NF-E2</td><td>Dimerization via parallel α-helices (leucines every 7 AA); basic region contacts DNA; obligate dimers</td></tr>
+          <tr><td><strong>bHLH (basic helix-loop-helix)</strong></td><td>Basic region contacts DNA; HLH for dimerization</td><td>Myc, Max, Mad, MyoD, E12/E47, TWIST</td><td>E-box binding (CANNTG); heterodimers amplify diversity; Id proteins (HLH, no basic) = dominant negative</td></tr>
+          <tr><td><strong>HMG box</strong></td><td>Minor groove binding; bends DNA sharply</td><td>SRY, LEF-1, SOX proteins</td><td>SRY: testis determination; causes ~80° DNA bend; architectural TF</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Mechanisms of Transcriptional Activation</h3>
+    <ul class="content-list">
+      <li><strong>Activation domains:</strong> acidic ADs (VP16, Gal4 AD, p53); glutamine-rich ADs (Sp1); proline-rich ADs (AP-2, CTF)</li>
+      <li><strong>Mechanisms:</strong> (1) Recruit Mediator → contacts GTFs + RNAP II; (2) Recruit HATs (p300/CBP, PCAF) → histone acetylation → chromatin opening; (3) Recruit SWI/SNF → nucleosome repositioning; (4) Direct contact with TFIID TAFs</li>
+      <li><strong>Repressor mechanisms:</strong> (1) Competitive binding (same DNA site as activator); (2) Quenching (bind activation domain of activator); (3) Squelching (titrate out coactivators); (4) Recruit HDACs/HMTs → chromatin compaction; (5) Active repression domain (e.g., Groucho/TLE interacts with Engrailed repressor)</li>
+      <li><strong>Coactivators:</strong> Do not bind DNA; bridge activators to GTFs; include Mediator, p300/CBP (HAT + scaffold), PC4</li>
+    </ul>
+
+    <h2 class="section" id="ch18-chromatin">18.3 Chromatin Remodeling and Epigenetic Regulation</h2>
+
+    <h3 class="subsection">Chromatin Structure Levels</h3>
+    <ul class="content-list">
+      <li>Nucleosome: 147 bp DNA wrapped ~1.65 turns around histone octamer (H2A, H2B, H3, H4 ×2); connected by ~20–80 bp linker DNA + H1 histone</li>
+      <li>10 nm fiber (beads on a string) → 30 nm fiber (H1-dependent solenoid or zigzag) → higher-order loops/domains → metaphase chromosome</li>
+      <li><strong>Euchromatin:</strong> Active or potentially active; H3K4me3 (active promoter), H3K36me3 (transcribed gene body), H3K27ac (active enhancer)</li>
+      <li><strong>Heterochromatin:</strong> Constitutive (gene-poor, satellite DNA, pericentromeric; H3K9me3, HP1) or Facultative (silenced but potentially active; H3K27me3, Polycomb)</li>
+    </ul>
+
+    <h3 class="subsection">Histone Modifications — The Histone Code</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modification</th><th>Mark</th><th>Writer</th><th>Eraser</th><th>Reader</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Acetylation</td><td>H3K9ac, H3K27ac, H4K16ac</td><td>HATs (KATs): GCN5, PCAF, p300/CBP, MOF</td><td>HDACs (Class I/II/III sirtuins, Class IV)</td><td>Bromodomains (Brd2, Brd4, PCAF)</td><td>Activation; opens chromatin (neutralizes +charge, weakens histone-DNA)</td></tr>
+          <tr><td>Methylation (activation)</td><td>H3K4me3 (active promoter); H3K4me1 (enhancer); H3K36me3 (gene body)</td><td>MLL/SET family (H3K4); NSD family (H3K36)</td><td>KDM5 family (H3K4); KDM2 (H3K36)</td><td>PHD fingers; chromo domains; Tudor domains</td><td>Active transcription marks</td></tr>
+          <tr><td>Methylation (repression)</td><td>H3K9me3 (heterochromatin); H3K27me3 (PcG); H4K20me3</td><td>SUV39H1/2, SETDB1 (H3K9me3); EZH2/PRC2 (H3K27me3)</td><td>KDM3 (H3K9me); KDM6A/B (H3K27me)</td><td>HP1 (chromo domain binds H3K9me3); EED (H3K27me3)</td><td>Transcriptional repression; heterochromatin formation</td></tr>
+          <tr><td>Phosphorylation</td><td>H3S10ph; H2AXS139ph (γH2AX)</td><td>Aurora B (H3S10, mitosis); ATM/ATR (γH2AX)</td><td>PP1/PP2A</td><td>14-3-3 proteins</td><td>H3S10: chromosome condensation; γH2AX: DSB marker, recruits repair factors</td></tr>
+          <tr><td>Ubiquitination</td><td>H2AK119ub1 (repression); H2BK120ub1 (activation)</td><td>Ring1A/B of PRC1 (H2AK119); RNF20/40 (H2BK120)</td><td>BAP1, BRCA1 (H2AK119); UBP8 in SAGA (H2B)</td><td>—</td><td>H2AK119ub: Polycomb silencing; H2BK120ub: promotes H3K4/K79 methylation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Chromatin Remodeling Complexes</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Complex</th><th>Family</th><th>Mechanism</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SWI/SNF</strong></td><td>SWI2/SNF2 ATPase</td><td>Disrupts histone-DNA contacts; slides or ejects nucleosomes</td><td>Transcription activation; BAF (mammalian SWI/SNF); BRG1/BRM catalytic subunit</td></tr>
+          <tr><td><strong>ISWI family</strong></td><td>ISWI ATPase</td><td>Slides nucleosomes along DNA; regularly spaces nucleosomes</td><td>NURF, CHRAC, ACF; transcription repression/activation; ISWI: ISW1/2 in yeast, SNF2L/H in mammals</td></tr>
+          <tr><td><strong>CHD family</strong></td><td>CHD ATPase (chromodomain + helicase)</td><td>Evicts or repositions nucleosomes</td><td>NuRD complex (CHD3/4): deacetylation + remodeling = repressor; Mi-2; CHD7: CHARGE syndrome mutations</td></tr>
+          <tr><td><strong>INO80 family</strong></td><td>INO80 ATPase</td><td>Slides nucleosomes; H2A.Z exchange</td><td>DNA repair at DSBs; replication; incorporates H2A.Z histone variant</td></tr>
+          <tr><td><strong>RSC</strong></td><td>SWI2/SNF2 ATPase (yeast)</td><td>Nucleosome sliding and ejection</td><td>Essential yeast complex; transcription; DNA repair</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">DNA Methylation</h3>
+    <ul class="content-list">
+      <li><strong>In mammals:</strong> Methylation predominantly at CpG dinucleotides (5' C methylated → 5-methylcytosine = 5mC); ~70–80% of all CpGs are methylated in somatic cells</li>
+      <li><strong>DNMT3A/3B:</strong> de novo methyltransferases; establish new methylation patterns in embryogenesis</li>
+      <li><strong>DNMT1:</strong> Maintenance methyltransferase; copies methylation after replication (recognizes hemimethylated CpG)</li>
+      <li><strong>DNMT3L:</strong> No catalytic activity; accessory factor for DNMT3A/3B; required for imprinting</li>
+      <li><strong>Active demethylation:</strong> TET enzymes (TET1/2/3): 5mC → 5-hydroxymethylcytosine (5hmC) → 5-formylcytosine → 5-carboxylcytosine → TDG/BER removes → cytosine restored</li>
+      <li><strong>Passive demethylation:</strong> Replication dilutes methylation if DNMT1 is absent or inhibited</li>
+      <li><strong>Functions:</strong> Gene silencing (methylated promoter CpGs recruit MBD proteins → chromatin compaction); transposon silencing; X-inactivation maintenance; genomic imprinting; cancer (hypermethylation of tumor suppressor promoters)</li>
+      <li><strong>CpG islands:</strong> CpG-rich regions (CpG observed/expected > 0.6) ~1 kb around many gene promoters; usually unmethylated in normal somatic cells; serve as regulatory elements</li>
+    </ul>
+
+    <h2 class="section" id="ch18-silencing">18.4 Gene Silencing</h2>
+
+    <h3 class="subsection">RNA Interference (RNAi)</h3>
+    <div class="pathway">
+<strong>siRNA pathway (exogenous dsRNA):</strong><br/>
+Long dsRNA → Dicer (RNase III) → 21–23 bp siRNA duplexes with 2-nt 3' overhangs<br/>
+<span class="arrow">  ↓</span><br/>
+Strand selection: thermodynamically less stable 5' end → guide strand loaded into RISC<br/>
+<span class="arrow">  ↓</span><br/>
+RISC (RNA-Induced Silencing Complex): Ago2 is the effector; slicer activity of Ago2 PAZ+PIWI domains<br/>
+<span class="arrow">  ↓</span><br/>
+Perfect complementarity → Ago2 cleaves mRNA 10 nt from 5' end of guide strand → mRNA degradation<br/><br/>
+
+<strong>miRNA pathway (endogenous):</strong><br/>
+pri-miRNA (RNAP II) → Drosha/DGCR8 (nuclear) → ~65 nt pre-miRNA (hairpin)<br/>
+<span class="arrow">  ↓</span><br/>
+Exportin-5 exports pre-miRNA to cytoplasm → Dicer processes → ~22 nt miRNA duplex<br/>
+<span class="arrow">  ↓</span><br/>
+Guide strand loaded into RISC (Ago1/2/3/4); imperfect match to 3'-UTR of target mRNA<br/>
+<span class="arrow">  ↓</span><br/>
+Translational repression + mRNA deadenylation → decay; P-body sequestration
+    </div>
+
+    <h3 class="subsection">Transcriptional Gene Silencing (TGS)</h3>
+    <ul class="content-list">
+      <li><strong>Polycomb Group (PcG) proteins:</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li>PRC2 complex: EZH2 (HMT) catalyzes H3K27me3 → recruits PRC1</li>
+          <li>PRC1 complex: Ring1A/B ubiquitinates H2AK119 → compacts chromatin; blocks RNAP II</li>
+          <li>Polycomb Repressive Domains (PRDs) recognized by chromobox proteins in PRC1</li>
+          <li>Roles: Hox gene silencing in development; X-inactivation; cancer (EZH2 frequently mutated)</li>
+        </ul>
+      </li>
+      <li><strong>Heterochromatin formation (HP1-mediated):</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li>SUV39H methylates H3K9 → HP1 (chromodomain) binds H3K9me3 → recruits more SUV39H → spread of silencing</li>
+          <li>HP1 also dimerizes → compacts chromatin; blocks access to activators</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 class="subsection">X-Chromosome Inactivation (XCI)</h3>
+    <ul class="content-list">
+      <li>Dosage compensation in mammals: one X chromosome inactivated in every female somatic cell → Lyon hypothesis</li>
+      <li><strong>Xist lncRNA</strong> (X-Inactive Specific Transcript): transcribed from Xi (inactive X); coats Xi in cis; recruits PRC2 → H3K27me3 spreading → gene silencing</li>
+      <li><strong>Tsix:</strong> antisense of Xist; transcribed from Xa (active X); represses Xist on Xa</li>
+      <li><strong>Sequence of events:</strong> Xist upregulated on one X → PRC2 recruited → H3K27me3 → DNMT3A methylates CpGs → HDAC → H4K20me3 → Loss of H3K4me3 → Barr body (condensed Xi) forms</li>
+      <li>Xist coating is irreversible in somatic cells; reversed only in oocytes/primordial germ cells</li>
+    </ul>
+
+    <h3 class="subsection">Genomic Imprinting</h3>
+    <ul class="content-list">
+      <li>Monoallelic expression depending on parental origin; ~80–100 imprinted genes in humans</li>
+      <li><strong>Mechanism:</strong> Imprinting Control Regions (ICRs) methylated by DNMT3A/DNMT3L in germline → maintained by DNMT1 in somatic cells → allele-specific expression</li>
+      <li><strong>Examples:</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li><strong>IGF2/H19</strong> (chr11p15): Paternal allele — ICR unmethylated on maternal allele → CTCF insulator binds → blocks IGF2 enhancer → only H19 expressed; Paternal ICR methylated → CTCF blocked → IGF2 expressed from paternal allele</li>
+          <li><strong>Prader-Willi syndrome:</strong> Paternal deletion of 15q11-q13 (or maternal UPD) → SNRPN, NDN not expressed</li>
+          <li><strong>Angelman syndrome:</strong> Maternal deletion of 15q11-q13 (or paternal UPD) → UBE3A not expressed (maternally expressed in brain)</li>
+          <li><strong>Beckwith-Wiedemann syndrome:</strong> Loss of maternal imprinting at H19/IGF2 locus or gain of paternal imprint → biallelic IGF2 → overgrowth</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="rapid-rev">
+      <h4>⚡ Rapid Revision — Chapter 18</h4>
+      <ul>
+        <li>Lac operon: inducible; negative (repressor) + positive (CAP-cAMP) control; allolactose = inducer</li>
+        <li>Trp operon: repressible; TrpR + Trp (corepressor); ALSO attenuation via leader peptide</li>
+        <li>Phage λ: CI repressor = lysogeny; Cro = lytic; CII activates CI synthesis; SOS → RecA cleaves CI</li>
+        <li>Zinc fingers (C2H2 = Sp1; C4 = nuclear receptors); bZIP = leucine zipper dimers; bHLH = E-box binding</li>
+        <li>H3K4me3 = active promoter; H3K27me3 = PcG repression; H3K9me3 = constitutive heterochromatin</li>
+        <li>EZH2 (PRC2): writes H3K27me3; Ring1B (PRC1): writes H2AK119ub1</li>
+        <li>SWI/SNF: nucleosome sliding/ejection = activation; NuRD (CHD+HDAC) = repression</li>
+        <li>DNMT3A/3B: de novo methylation; DNMT1: maintenance; TET enzymes: demethylation</li>
+        <li>siRNA: exogenous → RISC → Ago2 slices (perfect match); miRNA: endogenous → RISC → repression (imperfect)</li>
+        <li>Xist: coats inactive X; coactivates PRC2; CTCF insulator role in IGF2/H19 imprinting</li>
+      </ul>
+    </div>
+
+    <!-- MCQ CH18 -->
+    <div class="mcq-section" id="ch18-mcq">
+      <h3>Practice MCQs — Chapter 18</h3>
+
+      <div class="mcq">
+        <div class="mcq-q">1. Attenuation in the trp operon specifically requires which of the following bacterial features?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Separation of transcription and translation in space</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Coupling of transcription and translation</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. The presence of TrpR repressor protein</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Sigma factor σ⁵⁴</div>
+        </div>
+        <div class="mcq-explanation">Attenuation works because in bacteria, transcription and translation are coupled — ribosomes begin translating the leader mRNA while RNAP is still transcribing it. The ribosome's position on the leader sequence (which depends on tRNA-Trp availability) determines which RNA secondary structures form downstream. This mechanism cannot occur in eukaryotes, where transcription is in the nucleus and translation in the cytoplasm.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">2. Which histone modification is associated with active gene promoters in eukaryotes?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">A. H3K4me3</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">B. H3K27me3</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. H3K9me3</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. H4K20me3</div>
+        </div>
+        <div class="mcq-explanation">H3K4me3 is a well-established mark of active gene promoters. It is deposited by MLL/SET family methyltransferases (the COMPASS complex) and is recognized by PHD finger domains in chromatin reader proteins and components of the TFIID complex (TAF3). H3K27me3 = Polycomb repression; H3K9me3 = constitutive heterochromatin; H4K20me3 = heterochromatin and DSB repair.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">3. In the lac operon, which molecule directly causes the dissociation of the lac repressor from the operator?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Lactose</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Allolactose</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. ONPG</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. cAMP</div>
+        </div>
+        <div class="mcq-explanation">The natural inducer is allolactose (1-O-β-d-galactopyranosyl-β-d-glucose), an isomer of lactose formed by intramolecular transglycosylation by β-galactosidase. Allolactose (not lactose itself) binds the lac repressor, causing an allosteric conformational change that reduces its affinity for the operator ~1000-fold. IPTG is a synthetic gratuitous inducer that is not metabolized. cAMP activates CAP for positive control.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">4. The XIST lncRNA mediates X-chromosome inactivation primarily by:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Degrading mRNAs from the inactive X chromosome</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Coating the inactive X and recruiting PRC2 to deposit H3K27me3</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Methylating DNA on the inactive X via DNMT3A</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Forming a competition with TSIX for promoter sequences</div>
+        </div>
+        <div class="mcq-explanation">XIST (X-Inactive Specific Transcript) is a nuclear lncRNA ~17 kb in humans that spreads along the inactive X chromosome in cis. XIST interacts with multiple protein complexes including PRC2 (via HDAC3, hnRNPU/SATB2 bridging), which deposits the repressive mark H3K27me3 across the entire chromosome. This initiates heterochromatinization. DNMT3A later maintains the silencing, but XIST's primary mechanism is chromatin modification via PRC2.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">5. In the miRNA biogenesis pathway, which enzyme processes the pri-miRNA in the nucleus?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Dicer</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Drosha (with DGCR8)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Ago2</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Exportin-5</div>
+        </div>
+        <div class="mcq-explanation">The microprocessor complex — Drosha (nuclear RNase III enzyme) + DGCR8 (dsRNA-binding cofactor) — cleaves the pri-miRNA (~several kb, synthesized by RNAP II) to generate a ~65 nt stem-loop pre-miRNA. The pre-miRNA is then exported by Exportin-5 to the cytoplasm where Dicer (cytoplasmic RNase III) makes the final cut to produce the ~22 nt miRNA duplex. DGCR8 gene deletion causes DiGeorge syndrome.</div>
+      </div>
+    </div>
+  </div>
+  <!-- END CHAPTER 18 -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 19: HOST-PATHOGEN INTERACTION & CELL SIGNALING-->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="chapter ch-19" id="ch19">
+
+    <div class="ch-header">
+      <div class="ch-badge">Chapter 19</div>
+      <h1>Host-Pathogen Interaction &amp; Cell Signaling</h1>
+      <p class="ch-subtitle">Molecular mechanisms of pathogen recognition and entry, alteration of host cell biology, and complete cell signaling pathways including GPCR cascades, second messengers, and plant/bacterial systems.</p>
+      <div class="ch-meta">
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>Part A: General Biotechnology — Sections 4e & 4f</span>
+        <span class="ch-meta-item"><span class="ch-meta-dot"></span>~8–10 questions expected</span>
+      </div>
+    </div>
+
+    <div class="objectives" id="ch19-overview">
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Describe entry mechanisms of bacteria, viruses, and protozoa into host cells</li>
+        <li>Explain viral transformation and oncogenesis</li>
+        <li>Describe types of membrane receptors and their signaling mechanisms</li>
+        <li>Explain GPCR signaling: G-protein cycle, adenylyl cyclase/PKA, PLC/PKC/IP3/DAG cascades</li>
+        <li>Describe all major second messengers with specific roles</li>
+        <li>Explain two-component systems in bacteria and phosphorelay</li>
+        <li>Describe light signaling in plants: phytochrome, cryptochrome, phototropin</li>
+        <li>Explain bacterial chemotaxis and quorum sensing mechanisms</li>
+      </ul>
+    </div>
+
+    <h2 class="section" id="ch19-hostpath">19.1 Host-Pathogen Interactions</h2>
+
+    <h3 class="subsection">Bacterial Entry into Host Cells</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bacterium</th><th>Entry Mechanism</th><th>Host Cell Target</th><th>Effectors</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Salmonella</strong></td><td>Trigger mechanism: injects T3SS effectors → membrane ruffling → macropinocytosis</td><td>Non-phagocytic epithelial cells</td><td>SopE (GEF for Rac1/Cdc42), SopB (inositol phosphatase)</td></tr>
+          <tr><td><strong>Listeria monocytogenes</strong></td><td>Zipper mechanism: InlA binds E-cadherin; InlB binds Met receptor → actin polymerization</td><td>Intestinal epithelial cells</td><td>ActA (actin-based motility via Arp2/3 → "comet tail")</td></tr>
+          <tr><td><strong>Yersinia</strong></td><td>Injects Yops via T3SS; prevents own phagocytosis (anti-phagocytic)</td><td>Macrophages/neutrophils</td><td>YopE (RhoGAP), YopT (protease RhoA)</td></tr>
+          <tr><td><strong>E. coli (EPEC)</strong></td><td>Attaches, injects Tir (translocated intimin receptor) → pedestal formation</td><td>Intestinal epithelial cells</td><td>Tir binds intimin (outer membrane adhesin) → N-WASP → Arp2/3 → actin pedestal</td></tr>
+          <tr><td><strong>Mycobacterium tuberculosis</strong></td><td>Phagocytosis via complement/mannose receptors; inhibits phagosome maturation</td><td>Macrophages</td><td>Arrests phagosome at early endosome stage; ESAT-6 pore-forming toxin; LipY, ManLAM</td></tr>
+          <tr><td><strong>Clostridium toxins</strong></td><td>Toxin secreted → receptor-mediated endocytosis</td><td>Nerve terminals (BoNT), intestinal cells (C. difficile)</td><td>BoNT: zinc protease cleaves SNARE proteins (SNAP-25, Synaptobrevin) → blocks ACh release → flaccid paralysis</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Viral Entry Mechanisms</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Virus</th><th>Receptor</th><th>Entry Mechanism</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HIV-1</strong></td><td>CD4 + CCR5 or CXCR4 (co-receptor)</td><td>Fusion at plasma membrane; gp120 binds CD4 → conformational change → coreceptor binding → gp41 fusion peptide inserts → membrane fusion → capsid entry</td></tr>
+          <tr><td><strong>Influenza</strong></td><td>Sialic acid (α-2,3 linkage in birds; α-2,6 in humans)</td><td>Receptor-mediated endocytosis → endosome acidification → HA conformational change → fusion peptide inserts into endosomal membrane → M2 ion channel (proton) → RNA release</td></tr>
+          <tr><td><strong>SARS-CoV-2</strong></td><td>ACE2 + TMPRSS2</td><td>Spike protein S1 binds ACE2; S2 subunit (TMPRSS2-primed) fuses with cell membrane; endosomal entry via cathepsin L</td></tr>
+          <tr><td><strong>Adenovirus</strong></td><td>CAR (Coxsackie Adenovirus Receptor) + αv integrins</td><td>Fiber knob → CAR; penton base (RGD) → αv integrin → clathrin-mediated endocytosis → endosomal escape</td></tr>
+          <tr><td><strong>Herpesvirus (HSV)</strong></td><td>HVEM, nectin-1/2, 3-O-HS</td><td>Fusion at plasma membrane (in neurons); multiple glycoproteins (gB, gC, gD, gH/gL)</td></tr>
+          <tr><td><strong>Poliovirus</strong></td><td>CD155 (PVR)</td><td>Receptor-mediated endocytosis; acidification triggers RNA release</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">Virus-Induced Cell Transformation</h3>
+    <ul class="content-list">
+      <li><strong>DNA tumor viruses:</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li><strong>HPV (Human Papillomavirus) — cervical cancer:</strong> E6 protein binds p53 → ubiquitin ligase (E6-AP/UBR5) → proteasomal degradation of p53; E7 binds Rb → releases E2F → promotes S phase entry; high-risk strains: HPV-16, HPV-18</li>
+          <li><strong>EBV (Epstein-Barr Virus) — Burkitt's lymphoma, Hodgkin's, NPC:</strong> LMP1 acts like constitutively active CD40; LMP2A mimics BCR; EBNA2 activates Myc; EBNA3C degrades Rb</li>
+          <li><strong>HBV — hepatocellular carcinoma:</strong> HBx protein transactivates; integrates near growth factor genes</li>
+          <li><strong>SV40 Large T antigen:</strong> Binds and inactivates both p53 AND Rb → classic dual tumor suppressor inactivation model</li>
+        </ul>
+      </li>
+      <li><strong>RNA tumor viruses (retroviruses):</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li><strong>RSV (Rous Sarcoma Virus):</strong> v-Src = constitutively active tyrosine kinase; first oncogene identified (Varmus & Bishop, Nobel 1989)</li>
+          <li><strong>ALV (Avian Leukosis Virus):</strong> Insertional mutagenesis near c-Myc → enhanced Myc expression</li>
+          <li><strong>HTLV-1 — Adult T-cell leukemia:</strong> Tax protein transactivates HTLV-1 LTR + host genes (IL-2, IL-2Rα, Bcl-xL) → T cell proliferation</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 class="subsection">Protozoan Entry Mechanisms</h3>
+    <ul class="content-list">
+      <li><strong>Plasmodium (malaria):</strong> Merozoite → RBC via multiple ligand-receptor interactions: MSP1 attaches; AMA1 + RON2 form tight junction; EBA175 binds glycophorin A; PfRh5 binds basigin → tight junction → parasitophorous vacuole membrane (PVM) formed → intracellular survival</li>
+      <li><strong>Toxoplasma gondii:</strong> Gliding motility; active invasion (not phagocytosis); secretes ROPs (rhoptry proteins) + MOPs (microneme proteins) → PVM forms; ROPs modify PV membrane; blocks autophagy and lysosome fusion</li>
+      <li><strong>Trypanosoma cruzi (Chagas disease):</strong> Lysosome exocytosis triggers cell invasion; GPI-anchored mucins; TC-toxin (TcTOX) disrupts endosomal membranes → escape to cytoplasm</li>
+      <li><strong>Leishmania:</strong> Phagocytosis via complement-coated parasites (CR3/FcR); survives within phagolysosomes; LPG (lipophosphoglycan) inhibits PKC; gp63 cleaves complement</li>
+    </ul>
+
+    <h2 class="section" id="ch19-receptors">19.2 Cell Surface Receptors and Signaling Overview</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Receptor Type</th><th>Mechanism</th><th>Examples</th><th>Downstream Effects</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPCRs (7-TM)</strong></td><td>Ligand binds → G-protein activation (GEF activity) → Gα-GTP dissociates → effector modulation</td><td>β-adrenergic (epinephrine), muscarinic ACh, rhodopsin, opioid receptors, chemokine receptors</td><td>cAMP↑/↓ (PKA); DAG + IP3 (PKC + Ca²⁺); Rho GEF (cytoskeleton)</td></tr>
+          <tr><td><strong>Receptor Tyrosine Kinases (RTK)</strong></td><td>Ligand binding → dimerization → autophosphorylation of tyrosines → recruitment of SH2-domain proteins</td><td>EGFR, PDGFR, VEGFR, FGFR, INSR, HER2</td><td>Ras-MAPK; PI3K-Akt; PLCγ-PKC; JAK-STAT (via cytokine receptors)</td></tr>
+          <tr><td><strong>Receptor Serine/Threonine Kinases</strong></td><td>Ligand → heterodimerization (BMPRII/BMPRI, TβRII/TβRI) → SMAD phosphorylation</td><td>TGF-β receptor, BMP receptor, Activin receptor</td><td>SMAD2/3 (TGF-β) or SMAD1/5/8 (BMP) + SMAD4 → nucleus → transcription</td></tr>
+          <tr><td><strong>Cytokine receptors (JAK-STAT)</strong></td><td>Ligand → receptor dimerization → JAKs transphosphorylate → STAT phosphorylation → dimerization → nuclear translocation</td><td>IFN-γ (JAK1/JAK2–STAT1), IL-6 (JAK1–STAT3), EPO receptor (JAK2–STAT5)</td><td>Gene transcription (IFN-stimulated genes, acute phase proteins, anti-apoptotic genes)</td></tr>
+          <tr><td><strong>Ion channel-linked receptors</strong></td><td>Ligand binding → channel opens → ion flux</td><td>nAChR (Na⁺/K⁺), NMDA-R (Ca²⁺/Na⁺), GABA-A (Cl⁻), Glycine-R (Cl⁻)</td><td>Membrane depolarization/hyperpolarization; Ca²⁺ signaling</td></tr>
+          <tr><td><strong>Intracellular/Nuclear receptors</strong></td><td>Lipophilic ligand crosses membrane → receptor in cytoplasm/nucleus binds → DNA binding</td><td>Glucocorticoid receptor (GR), ER, AR, TR, RAR, RXR, PPAR</td><td>Direct gene transcription activation/repression; HRE binding</td></tr>
+          <tr><td><strong>Toll-like receptors (TLRs)</strong></td><td>Recognize PAMPs → dimerization → TIR domain → MyD88 or TRIF adaptor → NF-κB or IRF3</td><td>TLR4 (LPS), TLR3 (dsRNA), TLR9 (CpG DNA), TLR7/8 (ssRNA)</td><td>NF-κB (pro-inflammatory cytokines); IRF3 (type I interferons)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section" id="ch19-gpcr">19.3 G-Protein Coupled Receptor (GPCR) Signaling</h2>
+
+    <h3 class="subsection">G-Protein Structure and Cycle</h3>
+    <ul class="content-list">
+      <li><strong>Structure:</strong> Heterotrimeric: Gα + Gβγ; Gα binds GDP (inactive) or GTP (active); intrinsic GTPase activity (slow)</li>
+      <li><strong>GPCR as GEF:</strong> Activated GPCR acts as a Guanine nucleotide Exchange Factor → displaces GDP from Gα → GTP binds → Gα-GTP + Gβγ dissociate from GPCR → each signals independently</li>
+      <li><strong>GAP activity:</strong> RGS (Regulators of G-protein Signaling) proteins accelerate GTPase activity of Gα → GTP → GDP → reassociation of heterotrimer → turn off</li>
+      <li><strong>Cholera toxin:</strong> ADP-ribosylates Gαs at Arg201 → permanently active (GTPase inhibited) → constitutive adenylyl cyclase activation → massive cAMP → fluid secretion</li>
+      <li><strong>Pertussis toxin:</strong> ADP-ribosylates Gαi/o at Cys → prevents receptor-mediated nucleotide exchange → locks Gαi in inactive GDP state → no inhibition of AC → cAMP elevated</li>
+    </ul>
+
+    <h3 class="subsection">Gαs Pathway: cAMP-PKA</h3>
+    <div class="pathway">
+Gαs-GTP → activates Adenylyl Cyclase (AC, type I-IX) → converts ATP → cAMP<br/>
+<span class="arrow">  ↓</span><br/>
+cAMP binds PKA regulatory subunits (R2C2 tetramer) → releases catalytic subunits (C)<br/>
+<span class="arrow">  ↓</span><br/>
+PKA-C phosphorylates substrates:<br/>
+- Cytoplasmic: phosphorylase kinase (glycogen metabolism), CFTR (Cl⁻ channel)<br/>
+- Nuclear: CREB (Ser133) → CREB-P recruits CBP/p300 → CRE-driven gene transcription<br/>
+(genes: PEPCK, tyrosine hydroxylase, somatostatin, corticotropin)<br/><br/>
+Termination:<br/>
+GTPase activity of Gαs → GDP → reassociation with Gβγ<br/>
+Phosphodiesterases (PDEs): degrade cAMP → 5'-AMP; inhibited by caffeine, theophylline, sildenafil (PDE5)
+    </div>
+
+    <h3 class="subsection">Gαq Pathway: PLC-IP3-DAG</h3>
+    <div class="pathway">
+Gαq-GTP → activates PLCβ (Phospholipase Cβ)<br/>
+<span class="arrow">  ↓</span><br/>
+PLCβ cleaves PIP2 (Phosphatidylinositol 4,5-bisphosphate) into:<br/>
+  <strong>IP3</strong> (inositol 1,4,5-trisphosphate) + <strong>DAG</strong> (diacylglycerol)<br/><br/>
+
+<strong>IP3 pathway:</strong><br/>
+IP3 binds IP3R (Ca²⁺ channel) on ER membrane → Ca²⁺ released from ER → [Ca²⁺]cyt rises<br/>
+→ Calmodulin binds Ca²⁺ → activates CaM kinase II (CaMKII), myosin light chain kinase (MLCK), calcineurin<br/>
+→ Calcineurin dephosphorylates NFAT → NFAT enters nucleus → IL-2, VEGF gene expression<br/>
+→ Also activates PKC (synergistic with DAG)<br/><br/>
+
+<strong>DAG pathway:</strong><br/>
+DAG + Ca²⁺ → activates PKC (Protein Kinase C, classical isoforms: α, β, γ)<br/>
+PKC phosphorylates: Raf (activates MAPK cascade), IκB kinase (activates NF-κB), transcription factors<br/><br/>
+
+<strong>Termination:</strong><br/>
+IP3 → IP2 → IP1 → Inositol (phosphatase cascade; Lithium inhibits inositol monophosphatase → therapeutic in bipolar disorder?)<br/>
+DAG → Phosphatidic acid (by DAG kinase) or arachidonic acid (by lipase)
+    </div>
+
+    <h3 class="subsection">Gαi/o Pathway</h3>
+    <ul class="content-list">
+      <li>Gαi inhibits adenylyl cyclase → ↓ cAMP</li>
+      <li>Gβγ from Gαi/o signaling can activate K⁺ channels (GIRK: G-protein-coupled inwardly rectifying K⁺ channels) → hyperpolarization → inhibits heart rate (muscarinic M2), inhibits Ca²⁺ channels</li>
+      <li><strong>Arrestin signaling:</strong> β-arrestin (GPCR kinase-phosphorylated GPCR) → recruits β-arrestin → desensitization + internalization via clathrin-coated pits + G-protein-independent signaling (MAPK activation)</li>
+    </ul>
+
+    <h2 class="section" id="ch19-second">19.4 Second Messengers</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Second Messenger</th><th>Produced By</th><th>Receptor/Enzyme</th><th>Primary Targets</th><th>Key Points</th></tr></thead>
+        <tbody>
+          <tr><td><strong>cAMP</strong></td><td>Adenylyl Cyclase (AC)</td><td>Gαs-coupled GPCRs</td><td>PKA (main); Epac1/2 (GEF for Rap1); HCN channels (pacemaker)</td><td>β-agonists ↑ cAMP; cholera toxin locks Gαs; caffeine inhibits PDE → ↑ cAMP</td></tr>
+          <tr><td><strong>cGMP</strong></td><td>Guanylyl Cyclase (GC): sGC (soluble; NO-activated) or pGC (plasma membrane; ANP, CNP receptor)</td><td>ANP, BNP receptors; NO</td><td>PKG (cGMP-dependent kinase); PDE5/6; CNG channels (vision)</td><td>NO → sGC → cGMP → PKG → relaxes smooth muscle (Sildenafil/Viagra inhibits PDE5 → ↑ cGMP); cGMP in rods (phototransduction)</td></tr>
+          <tr><td><strong>IP3 (InsP3)</strong></td><td>PLCβ (GPCR) or PLCγ (RTK)</td><td>IP3R (Ca²⁺ channel on ER)</td><td>Ca²⁺ release → CaM, CaMKII, calcineurin, PKC</td><td>Rapid, transient; degraded by phosphatases; stored in ER lumen at ~500 μM free Ca²⁺</td></tr>
+          <tr><td><strong>DAG</strong></td><td>PLCβ/γ from PIP2</td><td>—</td><td>Classical PKC (with Ca²⁺); novel PKC (without Ca²⁺)</td><td>Lipid messenger; stays in membrane; Phorbol esters (TPA) mimic DAG → activate PKC → tumor promotion</td></tr>
+          <tr><td><strong>Ca²⁺</strong></td><td>IP3R, RyR (ER/SR); SOC channels; PMCA, NCX remove</td><td>SERCA pump refills ER</td><td>Calmodulin (4 Ca²⁺ per CaM); PKC; Synaptotagmin; μ-calpain</td><td>Resting: ~100 nM; activated: ~1 μM; Ca²⁺ waves, oscillations; capacitative Ca²⁺ entry (SOCE) via Orai1+STIM1</td></tr>
+          <tr><td><strong>PIP3</strong></td><td>PI3K (from PIP2 → PIP3)</td><td>RTKs, GPCRs → PI3K Class I</td><td>PDK1 → Akt (PKB); Rac1 GEF (Tiam1); BTK</td><td>PTEN phosphatase: removes 3'-phosphate → PIP2 → tumor suppressor; PI3K mutations in cancer; Akt: mTOR, GSK3, FOXO, MDM2</td></tr>
+          <tr><td><strong>Arachidonic acid & eicosanoids</strong></td><td>Phospholipase A2 (from membrane phospholipids)</td><td>NSAIDs inhibit COX1/2</td><td>Prostaglandins (PG), thromboxanes (TX), leukotrienes (LT)</td><td>COX1 = constitutive; COX2 = inducible (inflammation); Aspirin: irreversibly acetylates COX; 5-LOX → leukotrienes (LTB4 = neutrophil chemotaxis; LTC4/D4/E4 = bronchoconstriction in asthma)</td></tr>
+          <tr><td><strong>NO (nitric oxide)</strong></td><td>NOS (eNOS, nNOS, iNOS) from L-arginine</td><td>Shear stress (eNOS); Ca²⁺/CaM (nNOS, eNOS)</td><td>sGC → cGMP → PKG; protein S-nitrosylation</td><td>Half-life seconds; diffuses freely across membranes; nNOS: LTP in neurons; eNOS: vasodilation; iNOS: macrophage killing; SNPs, nitroglycerin → NO</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section" id="ch19-plant">19.5 Bacterial Two-Component Systems, Plant & Bacterial Signaling</h2>
+
+    <h3 class="subsection">Bacterial Two-Component Systems</h3>
+
+    <div class="pathway">
+<strong>Basic Two-Component System:</strong><br/>
+Sensor Histidine Kinase (HK): membrane-spanning; senses environmental signal<br/>
+<span class="arrow">  ↓</span><br/>
+HK autophosphorylates on conserved His residue (using ATP)<br/>
+<span class="arrow">  ↓</span><br/>
+Phosphoryl group transferred to conserved Asp on Response Regulator (RR)<br/>
+<span class="arrow">  ↓</span><br/>
+Phospho-RR changes conformation → DNA-binding domain active → target gene transcription<br/><br/>
+
+<strong>Examples:</strong><br/>
+EnvZ-OmpR (E. coli): osmolarity sensing → regulation of ompF/ompC (porin genes)<br/>
+PhoQ-PhoP: Mg²⁺/antimicrobial peptide sensing → virulence genes in Salmonella/E. coli<br/>
+NtrB-NtrC (NRI-NRII): nitrogen regulation; NtrC = enhancer-binding protein for σ⁵⁴ promoters; ATPase<br/>
+VirA-VirG (Agrobacterium): senses phenolics + sugars + pH → induces Ti plasmid vir genes<br/><br/>
+
+<strong>Phosphorelay (multi-step) — Sporulation in B. subtilis:</strong><br/>
+KinA/B/C → Spo0F (RR) → Spo0B (phosphotransferase) → Spo0A (master TF) → sporulation genes
+    </div>
+
+    <h3 class="subsection">Bacterial Chemotaxis</h3>
+    <ul class="content-list">
+      <li><strong>Receptors (MCPs — Methyl-accepting Chemotaxis Proteins):</strong> Tar (aspartate, Ni²⁺), Tsr (serine), Trg (ribose, galactose), Tap (dipeptides), Aer (oxygen)</li>
+      <li><strong>Core signaling:</strong> CheA (histidine kinase; forms receptor cluster with CheW) → phosphorylates CheY (response regulator) → CheY-P binds flagellar motor switch (FliM) → changes rotation: CCW (run) → CW (tumble)</li>
+      <li><strong>Adaptation:</strong> CheR (methyltransferase) methylates MCP → increases CheA activity; CheB (methylesterase, activated by CheA-P) demethylates MCP → decreases CheA activity → resets baseline sensitivity</li>
+      <li><strong>CheZ:</strong> Phosphatase for CheY-P → rapidly dephosphorylates CheY → stops tumble → enables smooth swimming when attractant sensed</li>
+    </ul>
+
+    <h3 class="subsection">Quorum Sensing</h3>
+    <ul class="content-list">
+      <li>Bacteria coordinate gene expression based on population density via small diffusible signaling molecules (autoinducers, AI)</li>
+      <li><strong>Gram-negative bacteria (V. fischeri LuxI/LuxR system):</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li>LuxI synthase → produces AI-1 (N-acyl-homoserine lactone, AHL)</li>
+          <li>AHL diffuses out; accumulates as population grows</li>
+          <li>Above threshold: AHL binds LuxR (cytoplasmic receptor) → LuxR-AHL activates lux promoter → luciferase genes expressed (bioluminescence)</li>
+          <li>Other AI-1-regulated traits: biofilm formation (Pseudomonas, multiple rhl/las systems), virulence factor production, conjugation, motility</li>
+        </ul>
+      </li>
+      <li><strong>Gram-positive bacteria (S. aureus agr system):</strong>
+        <ul style="padding-left:16px; margin-top:6px;">
+          <li>AIP (Autoinducing Peptide): precursor AgrD → AgrB processes → cyclic thiolactone AIP</li>
+          <li>AIP binds sensor kinase AgrC → phosphorylates AgrA (RR) → activates RNAIII (regulatory RNA) + AgrA-target genes (virulence: TSST-1, α-toxin)</li>
+        </ul>
+      </li>
+      <li><strong>Universal AI-2 (LuxS/AI-2 system):</strong> Furanosyl borate diester; produced by many bacteria; interspecies communication; LuxS is the synthase; recognized by LuxP/LuxQ (V. harveyi) or LsrB (E. coli)</li>
+    </ul>
+
+    <h3 class="subsection">Light Signaling in Plants</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Photoreceptor</th><th>Chromophore</th><th>Wavelength</th><th>Signaling Mechanism</th><th>Responses</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Phytochrome (PhyA–E)</strong></td><td>Phytochromobilin (linear tetrapyrrole)</td><td>Red (660 nm) / Far-red (730 nm)</td><td>Pr (red absorbing) ⇌ Pfr (far-red absorbing); Pfr = active form → nuclear import → interacts with PIFs (Phytochrome Interacting Factors = bHLH TFs); COP1 repressor degraded; HY5 activated</td><td>Seed germination, de-etiolation, shade avoidance, flowering (photoperiodism), leaf expansion</td></tr>
+          <tr><td><strong>Cryptochrome (CRY1, CRY2)</strong></td><td>FAD + MTHF (methenyltetrahydrofolate)</td><td>Blue/UV-A (320–500 nm)</td><td>Blue light → CRY conformational change → CRY-COP1 interaction → inhibits COP1 E3 ligase → stabilizes HY5 and other TFs; also clock function</td><td>De-etiolation, stomatal opening, circadian clock resetting, flowering (CRY2 promotes in long-day plants)</td></tr>
+          <tr><td><strong>Phototropin (PHOT1, PHOT2)</strong></td><td>FMN (Flavin mononucleotide) in LOV domains</td><td>Blue light (360–500 nm)</td><td>Blue light → LOV domain C-terminal Jα helix dissociates → kinase domain autophosphorylates → phosphorylates substrates (ABP1, RPT2, NPH3)</td><td>Phototropism (chloroplast movement, stomatal opening, leaf expansion, rapid growth responses)</td></tr>
+          <tr><td><strong>UVR8</strong></td><td>Intrinsic tryptophan residues (protein itself)</td><td>UV-B (280–315 nm)</td><td>UV-B → UVR8 monomerization → interacts with COP1 → photomorphogenesis; also DNA repair</td><td>UV-B acclimation; anthocyanin production; photomorphogenesis</td></tr>
+          <tr><td><strong>ZTL/FKF1/LKP2 (LOV-F-box)</strong></td><td>FMN</td><td>Blue light</td><td>Blue light → LOV domain inhibits F-box activity; in dark, degrades TOC1/PRR proteins via SCF complex</td><td>Circadian clock period; photoperiodic flowering (FKF1 degrades CDF1 → CO expression → FT)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection">COP1/SPA-HY5 Signaling Hub</h3>
+    <div class="pathway">
+<strong>Darkness:</strong><br/>
+COP1 (E3 ubiquitin ligase) + SPA proteins active → ubiquitinate HY5, HFR1 → proteasomal degradation → skotomorphogenesis (etiolation)<br/><br/>
+
+<strong>Light:</strong><br/>
+Phytochrome Pfr or Cryptochrome → inhibits COP1/SPA complex<br/>
+→ HY5 accumulates → bZIP TF → activates hundreds of light-responsive genes (CHS, CAB, RbcS, anthocyanin biosynthesis)<br/>
+→ Photomorphogenesis (de-etiolation, greening, compact hypocotyl, expanded cotyledons)
+    </div>
+
+    <!-- Rapid Revision CH19 -->
+    <div class="rapid-rev">
+      <h4>⚡ Rapid Revision — Chapter 19</h4>
+      <ul>
+        <li>Listeria: InlA-E-cadherin + InlB-Met → zipper entry; ActA → actin comet tail</li>
+        <li>HIV: gp120 + CD4 + CCR5/CXCR4 → gp41 fusion; CCR5 = tropism; CXCR4 = T-tropic</li>
+        <li>HPV: E6 degrades p53; E7 inactivates Rb → transformation</li>
+        <li>Cholera toxin: ADP-ribosylates Gαs (Arg201) → permanent cAMP↑ → fluid secretion</li>
+        <li>Gαs: ↑ adenylyl cyclase → cAMP → PKA → CREB phosphorylation</li>
+        <li>Gαq: ↑ PLCβ → PIP2 → IP3 + DAG → Ca²⁺ release + PKC</li>
+        <li>Gαi: ↓ adenylyl cyclase → ↓ cAMP; pertussis toxin blocks Gαi</li>
+        <li>NO → sGC → cGMP → PKG → smooth muscle relaxation</li>
+        <li>Two-component: HK autophosphorylates His → phosphoryl to Asp on RR</li>
+        <li>Quorum sensing: AHL (G-neg) + LuxR; AIP (G-pos) + AgrC/AgrA</li>
+        <li>Phytochrome: Pr (red) ⇌ Pfr (far-red, active); inhibits COP1 → HY5 accumulates</li>
+        <li>Phototropin: FMN in LOV domain; blue light → kinase activation → tropisms + stomatal opening</li>
+      </ul>
+    </div>
+
+    <!-- MCQ CH19 -->
+    <div class="mcq-section" id="ch19-mcq">
+      <h3>Practice MCQs — Chapter 19</h3>
+
+      <div class="mcq">
+        <div class="mcq-q">1. Cholera toxin causes massive intestinal fluid secretion by:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Permanently activating Gαi by ADP-ribosylation</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. ADP-ribosylating Gαs at Arg201, inhibiting its GTPase activity</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Directly activating adenylyl cyclase without G-protein</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Blocking phosphodiesterase to prevent cAMP degradation</div>
+        </div>
+        <div class="mcq-explanation">Cholera toxin (the A1 fragment, an ADP-ribosyltransferase) modifies arginine-201 on the Gαs subunit. This modification inhibits the intrinsic GTPase activity of Gαs, preventing GTP hydrolysis to GDP. Gαs remains permanently in the GTP-bound active state, constitutively activating adenylyl cyclase → massive cAMP production in intestinal epithelial cells → PKA activation → CFTR Cl⁻ channel phosphorylation → Cl⁻ secretion → water loss → rice-water stools.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">2. Which signaling pathway is primarily activated by Gαq-coupled receptors?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. cAMP-PKA pathway</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. PLC → IP3 + DAG → Ca²⁺ and PKC</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. PI3K → PIP3 → Akt pathway</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. JAK-STAT pathway</div>
+        </div>
+        <div class="mcq-explanation">Gαq activates phospholipase Cβ (PLCβ), which hydrolyzes PIP2 into two second messengers: IP3 (inositol 1,4,5-trisphosphate) and DAG (diacylglycerol). IP3 binds its receptor (IP3R) on the ER membrane → Ca²⁺ release into cytoplasm → activates calmodulin, CaM kinases, calcineurin, and (with DAG) classical PKC isoforms. Examples of Gαq-coupled receptors: M1/M3 muscarinic ACh, α1-adrenergic, angiotensin AT1, histamine H1.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">3. In bacterial chemotaxis, phospho-CheY (CheY-P) triggers tumbling by:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Inhibiting CheA kinase activity</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Binding to the flagellar motor switch protein FliM, causing CW rotation</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Methylating MCPs to increase sensitivity</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Activating CheZ phosphatase to extend CCW rotation</div>
+        </div>
+        <div class="mcq-explanation">Phosphorylated CheY (CheY-P) diffuses to the flagellar motor and binds FliM, a switch complex protein at the C-ring of the basal body. Binding of CheY-P to FliM causes a conformational change in the switch complex, favoring CW (clockwise) flagellar rotation, which disrupts coordinated bundle rotation and causes the bacterium to tumble and change direction. In the absence of CheY-P, the motor rotates CCW → smooth swimming (run).</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">4. The active form of phytochrome (Pfr) is generated by:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. Absorption of far-red light by Pfr (730 nm)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. Absorption of red light (660 nm) by Pr, causing isomerization of the chromophore</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. Blue light absorption by the FMN chromophore</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. Phosphorylation of phytochrome by a kinase upon light perception</div>
+        </div>
+        <div class="mcq-explanation">Phytochrome exists in two interconvertible forms: Pr (red-light absorbing, inactive, λmax ~660 nm) and Pfr (far-red-light absorbing, biologically active, λmax ~730 nm). Absorption of red light by Pr causes isomerization (C15=C16 double bond in phytochromobilin) → Pfr. Pfr is the signaling active form: it translocates to the nucleus, interacts with PIFs (promoting their degradation), inhibits COP1, and activates photomorphogenesis. Absorption of far-red light reverts Pfr back to inactive Pr.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="mcq-q">5. In the LuxI/LuxR quorum sensing system of Vibrio fischeri, which of the following correctly describes the mechanism?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">A. LuxR synthesizes AHL; LuxI is the receptor</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, true)">B. LuxI synthesizes AHL; accumulated AHL binds LuxR; LuxR-AHL activates lux genes</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">C. LuxR is a membrane receptor that phosphorylates LuxI</div>
+          <div class="mcq-opt" onclick="checkMCQ(this, false)">D. AHL is cleaved by LuxR acting as a lactonase at high cell density</div>
+        </div>
+        <div class="mcq-explanation">In V. fischeri: LuxI is the autoinducer synthase that produces 3-oxo-C6-AHL (N-(3-oxohexanoyl)-homoserine lactone). AHL diffuses freely out of and into cells. As population density increases, extracellular AHL accumulates until it reaches a threshold concentration. AHL then binds LuxR (cytoplasmic transcriptional activator), and the LuxR-AHL complex binds the lux box DNA element to activate transcription of the luxICDABEG operon — including luciferase (luxAB), resulting in bioluminescence in the light organ of the bobtail squid.</div>
+      </div>
+    </div>
+  </div>
+  <!-- END CHAPTER 19 -->
+
+  </main>
+</div>
+
+<script>
+function showChapter(n) {
+  document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('ch'+n).classList.add('active');
+  document.querySelector('[data-ch="'+n+'"]').classList.add('active');
+  // Update sidebar active states
+  document.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+
+function checkMCQ(el, correct) {
+  // only respond once
+  if (el.closest('.mcq').querySelector('.correct, .wrong')) return;
+  const opts = el.closest('.mcq-opts').querySelectorAll('.mcq-opt');
+  const explanation = el.closest('.mcq').querySelector('.mcq-explanation');
+  if (correct) {
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    // reveal correct
+    opts.forEach(o => { if(o !== el) { o.onclick = (ev) => { if(o.dataset.correct === 'true') { o.classList.add('correct'); } } } });
+  }
+  if (explanation) explanation.classList.add('show');
+}
+
+// Sidebar scroll highlighting
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      document.querySelectorAll('.toc-link').forEach(l => {
+        l.classList.toggle('active', l.getAttribute('onclick') && l.getAttribute('onclick').includes(id));
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -60% 0px' });
+
+document.querySelectorAll('[id]').forEach(el => { if(el.id.startsWith('ch')) observer.observe(el); });
+</script>
+</body>
+</html>
